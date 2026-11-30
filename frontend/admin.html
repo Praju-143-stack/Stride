@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — StridePulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=20261129">
+    <link rel="stylesheet" href="css/pages.css?v=20261129">
+    <style>html, body { background-color: #101114; color: #FFFFFF; }</style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand" aria-label="StridePulse Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 17L10 7L14 13L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="20" cy="5" r="2.2" fill="#00A3FF"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>StridePulse</strong>
+                    <small>Virtual Run Platform</small>
+                </span>
+            </a>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="run-tracker.html">Run Tracker</a>
+                <a href="submit-run.html">Submit Run</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="community.html">Community Impact</a>
+                <a href="run-with-me.html">Run With Me</a>
+                <a href="certificate.html">Certificates</a>
+                <a href="admin.html">Admin</a>
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-sm btn-ghost">Log In</a>
+                    <a href="register.html" class="btn btn-sm btn-primary">Join Free</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <div class="container page-banner-inner">
+            <div>
+                <span class="page-kicker">ROLE: ADMIN · RACE OPERATIONS</span>
+                <h1>Administrator Verification Console</h1>
+                <p>Manage events, participant registrations, run verification proofs, leaderboards, and official certificates.</p>
+            </div>
+            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                <button type="button" class="btn btn-outline" id="refreshAdminBtn">Refresh Live Data</button>
+                <a href="leaderboard.html" class="btn btn-ghost">Public Leaderboard</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="section">
+        <div class="container" id="adminGateContainer">
+            <div class="card" id="adminLoadingState" style="text-align: center; padding: 2rem;">
+                Verifying administrator permissions...
+            </div>
+        </div>
+
+        <div class="container hidden" id="adminContent">
+            <div id="adminAlert" class="alert hidden" role="status"></div>
+
+            <div class="admin-shell">
+                <!-- Professional Admin Sidebar -->
+                <aside class="admin-sidebar" aria-label="Admin Navigation">
+                    <div class="admin-sidebar-profile">
+                        <span class="badge badge-demo" style="margin-bottom: 0.45rem;">ADMIN CONSOLE</span>
+                        <div style="font-weight: 700; font-size: 1rem;" id="sidebarAdminName">Race Administrator</div>
+                        <div class="section-sub" style="font-size: 0.78rem; word-break: break-word;" id="sidebarAdminEmail">—</div>
+                    </div>
+
+                    <nav class="admin-sidebar-nav" role="tablist" aria-label="Admin Modules">
+                        <button type="button" class="admin-nav-btn is-active" data-admin-section="overview">
+                            <span>Overview &amp; KPIs</span>
+                            <span class="admin-nav-count">6</span>
+                        </button>
+                        <button type="button" class="admin-nav-btn" data-admin-section="participants">
+                            <span>Participants</span>
+                            <span class="admin-nav-count" id="navCountParticipants">0</span>
+                        </button>
+                        <button type="button" class="admin-nav-btn" data-admin-section="events">
+                            <span>Events CRUD</span>
+                            <span class="admin-nav-count" id="navCountEvents">0</span>
+                        </button>
+                        <button type="button" class="admin-nav-btn" data-admin-section="registrations">
+                            <span>Registrations</span>
+                            <span class="admin-nav-count" id="navCountRegistrations">0</span>
+                        </button>
+                        <button type="button" class="admin-nav-btn" data-admin-section="submissions">
+                            <span>Run Verification</span>
+                            <span class="admin-nav-count" id="navCountPending">0</span>
+                        </button>
+                        <button type="button" class="admin-nav-btn" data-admin-section="leaderboard">
+                            <span>Leaderboard</span>
+                            <span class="admin-nav-count" id="navCountLeaderboard">0</span>
+                        </button>
+                        <button type="button" class="admin-nav-btn" data-admin-section="certificates">
+                            <span>Certificates</span>
+                            <span class="admin-nav-count" id="navCountCertificates">0</span>
+                        </button>
+                        <button type="button" class="admin-nav-btn" data-admin-section="community">
+                            <span>Community Management</span>
+                            <span class="admin-nav-count" id="navCountCommunity">0</span>
+                        </button>
+                        <button type="button" class="admin-nav-btn" data-admin-section="run-tracker">
+                            <span>Run Tracker Mgmt</span>
+                            <span class="admin-nav-count" id="navCountGpsRuns">0</span>
+                        </button>
+                        <button type="button" class="admin-nav-btn" data-admin-section="emergency">
+                            <span>Emergency Config</span>
+                            <span class="admin-nav-count" id="navCountIncidents">0</span>
+                        </button>
+                        <button type="button" class="admin-nav-btn" data-admin-section="safety">
+                            <span>Community Safety</span>
+                            <span class="admin-nav-count" id="navCountReports">0</span>
+                        </button>
+                        <button type="button" class="admin-nav-btn" data-admin-section="buddy">
+                            <span>Buddy Management</span>
+                            <span class="admin-nav-count" id="navCountGroups">0</span>
+                        </button>
+                        <button type="button" class="admin-nav-btn" data-admin-section="profile">
+                            <span>Profile &amp; Session</span>
+                        </button>
+                    </nav>
+
+                    <div style="margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle);">
+                        <button type="button" class="btn btn-outline btn-block btn-sm" id="sidebarLogoutBtn">
+                            Log Out of Admin
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Main Admin Workspace -->
+                <div class="admin-main">
+                    <!-- VIEW 1: OVERVIEW & 6 PLATFORM KPIs -->
+                    <section class="admin-view" data-view-panel="overview">
+                        <div class="admin-kpi-grid" aria-label="Admin Platform Statistics">
+                            <article class="stat-card">
+                                <span class="stat-label">Total Participants</span>
+                                <strong class="stat-value" id="adminStatParticipants">—</strong>
+                                <span class="stat-meta">Registered runners</span>
+                            </article>
+                            <article class="stat-card">
+                                <span class="stat-label">Active Events</span>
+                                <strong class="stat-value" id="adminStatActiveEvents">—</strong>
+                                <span class="stat-meta">Currently open</span>
+                            </article>
+                            <article class="stat-card">
+                                <span class="stat-label">Total Submissions</span>
+                                <strong class="stat-value" id="adminStatTotalSubmissions">—</strong>
+                                <span class="stat-meta">All uploaded runs</span>
+                            </article>
+                            <article class="stat-card">
+                                <span class="stat-label">Pending Verifications</span>
+                                <strong class="stat-value" id="adminStatPending">—</strong>
+                                <span class="stat-meta">Awaiting review</span>
+                            </article>
+                            <article class="stat-card">
+                                <span class="stat-label">Completed Events</span>
+                                <strong class="stat-value" id="adminStatCompletedEvents">—</strong>
+                                <span class="stat-meta">Closed challenges</span>
+                            </article>
+                            <article class="stat-card">
+                                <span class="stat-label">Certificates Generated</span>
+                                <strong class="stat-value" id="adminStatCertificates">—</strong>
+                                <span class="stat-meta">Verified finishers</span>
+                            </article>
+                        </div>
+
+                        <div class="admin-layout">
+                            <section class="card">
+                                <div class="card-header">
+                                    <h2>Pending Verification Queue</h2>
+                                    <button type="button" class="btn btn-sm btn-ghost" data-jump-section="submissions">Open All</button>
+                                </div>
+                                <div class="table-wrap">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Runner</th>
+                                                <th>Event</th>
+                                                <th>Stats</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="overviewPendingBody"></tbody>
+                                    </table>
+                                </div>
+                            </section>
+
+                            <aside class="card">
+                                <div class="card-header">
+                                    <h2>Leaderboard Snapshot</h2>
+                                    <button type="button" class="btn btn-sm btn-ghost" data-jump-section="leaderboard">View All</button>
+                                </div>
+                                <div class="table-wrap">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Rank</th>
+                                                <th>Runner</th>
+                                                <th>Time</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="adminLeaderboardSnapshotBody"></tbody>
+                                    </table>
+                                </div>
+                            </aside>
+                        </div>
+                    </section>
+
+                    <!-- VIEW 2: PARTICIPANT MANAGEMENT -->
+                    <section class="admin-view hidden" data-view-panel="participants">
+                        <div class="card">
+                            <div class="card-header">
+                                <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+                                    <h2 style="margin: 0;">Participant Directory</h2>
+                                    <span class="badge badge-info" id="adminParticipantsCountBadge">0 accounts</span>
+                                </div>
+                                <input type="search" id="participantSearchInput" class="form-control" style="max-width: 260px;" placeholder="Filter by name, email, or city...">
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>User</th>
+                                            <th>Role</th>
+                                            <th>City</th>
+                                            <th>Joined</th>
+                                            <th>Registrations</th>
+                                            <th>Approved Runs</th>
+                                            <th>Certificates</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminParticipantsBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- VIEW 3: EVENT CREATION, EDITING & DELETION -->
+                    <section class="admin-view hidden" data-view-panel="events">
+                        <div class="admin-layout">
+                            <section class="card">
+                                <div class="card-header">
+                                    <h2>Manage Virtual Events</h2>
+                                    <span class="badge badge-info" id="adminManagedEventsBadge">0 events</span>
+                                </div>
+                                <div class="table-wrap">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Event</th>
+                                                <th>Distances</th>
+                                                <th>Window</th>
+                                                <th>Entrants</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="adminEventsBody"></tbody>
+                                    </table>
+                                </div>
+                            </section>
+
+                            <aside class="card">
+                                <div class="card-header">
+                                    <h2>Create Event</h2>
+                                    <span class="badge badge-info">POST /api/admin/events</span>
+                                </div>
+
+                                <div id="createEventAlert" class="alert hidden" role="status"></div>
+
+                                <form id="createEventForm" novalidate>
+                                    <div class="form-group">
+                                        <label class="form-label" for="evTitle">Event Title</label>
+                                        <input type="text" id="evTitle" class="form-control" placeholder="Spring Marathon Classic" required>
+                                        <span class="field-error" id="evTitleError"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="evSubtitle">Series Subtitle</label>
+                                        <input type="text" id="evSubtitle" class="form-control" placeholder="Seasonal Endurance Series">
+                                    </div>
+
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label" for="evStartDate">Start Date</label>
+                                            <input type="date" id="evStartDate" class="form-control" required>
+                                            <span class="field-error" id="evStartDateError"></span>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="evEndDate">End Date</label>
+                                            <input type="date" id="evEndDate" class="form-control" required>
+                                            <span class="field-error" id="evEndDateError"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <span class="form-label">Supported Distances</span>
+                                        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                                            <label><input type="checkbox" name="evDistances" value="5K" checked> 5K</label>
+                                            <label><input type="checkbox" name="evDistances" value="10K" checked> 10K</label>
+                                            <label><input type="checkbox" name="evDistances" value="21.1K"> 21.1K</label>
+                                            <label><input type="checkbox" name="evDistances" value="42.2K"> 42.2K</label>
+                                        </div>
+                                        <span class="field-error" id="evDistancesError"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="evDescription">Description</label>
+                                        <textarea id="evDescription" class="form-control" rows="3" placeholder="Rules, qualification window, and finisher badge info..." required></textarea>
+                                        <span class="field-error" id="evDescriptionError"></span>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-block" id="createEventBtn">
+                                        Publish Virtual Event
+                                    </button>
+                                </form>
+                            </aside>
+                        </div>
+                    </section>
+
+                    <!-- VIEW 4: EVENT REGISTRATIONS MONITORING -->
+                    <section class="admin-view hidden" data-view-panel="registrations">
+                        <div class="card">
+                            <div class="card-header">
+                                <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+                                    <h2 style="margin: 0;">Event Registrations</h2>
+                                    <span class="badge badge-info" id="adminRegistrationsBadge">0 enrollments</span>
+                                </div>
+                                <select id="regEventFilterSelect" class="form-control" style="max-width: 260px;" aria-label="Filter registrations by event">
+                                    <option value="">All Events</option>
+                                </select>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Runner</th>
+                                            <th>City</th>
+                                            <th>Event</th>
+                                            <th>Selected Tier</th>
+                                            <th>Event Status</th>
+                                            <th>Registered On</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminRegistrationsBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- VIEW 5: RUN SUBMISSION VERIFICATION -->
+                    <section class="admin-view hidden" data-view-panel="submissions">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Run Verification Queue</h2>
+                                <span class="badge badge-info">ADMIN RBAC</span>
+                            </div>
+
+                            <div class="tab-bar" role="tablist" aria-label="Filter submissions">
+                                <button type="button" class="tab-btn is-active" data-status-tab="">All</button>
+                                <button type="button" class="tab-btn" data-status-tab="PENDING">Pending</button>
+                                <button type="button" class="tab-btn" data-status-tab="APPROVED">Approved</button>
+                                <button type="button" class="tab-btn" data-status-tab="REJECTED">Rejected</button>
+                            </div>
+
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Runner</th>
+                                            <th>Event &amp; Tier</th>
+                                            <th>Stats</th>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                            <th>Review</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminSubmissionsBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- VIEW 6: LEADERBOARD MONITORING -->
+                    <section class="admin-view hidden" data-view-panel="leaderboard">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Verified Leaderboard Standings</h2>
+                                <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                                    <select id="adminBoardEventFilter" class="form-control" style="max-width: 220px;" aria-label="Filter leaderboard by event">
+                                        <option value="">All Events</option>
+                                    </select>
+                                    <select id="adminBoardCategoryFilter" class="form-control" style="max-width: 140px;" aria-label="Filter leaderboard by category">
+                                        <option value="">All Tiers</option>
+                                        <option value="5K">5K</option>
+                                        <option value="10K">10K</option>
+                                        <option value="21.1K">21.1K</option>
+                                        <option value="42.2K">42.2K</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Rank</th>
+                                            <th>Runner</th>
+                                            <th>City</th>
+                                            <th>Event</th>
+                                            <th>Tier</th>
+                                            <th>Distance</th>
+                                            <th>Duration</th>
+                                            <th>Pace</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminLeaderboardFullBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- VIEW 7: CERTIFICATE MANAGEMENT -->
+                    <section class="admin-view hidden" data-view-panel="certificates">
+                        <div class="card">
+                            <div class="card-header">
+                                <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+                                    <h2 style="margin: 0;">Issued Completion Certificates</h2>
+                                    <span class="badge badge-approved" id="adminCertificatesCountBadge">0 issued</span>
+                                </div>
+                                <a href="certificate.html" class="btn btn-sm btn-ghost">Public Verify Page</a>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Certificate ID</th>
+                                            <th>Participant</th>
+                                            <th>Event &amp; Tier</th>
+                                            <th>Verified Distance &amp; Time</th>
+                                            <th>Run Date</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminCertificatesBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- VIEW 8: COMMUNITY MANAGEMENT -->
+                    <section class="admin-view hidden" data-view-panel="community">
+                        <div class="admin-layout">
+                            <section class="card">
+                                <div class="card-header">
+                                    <h2>Environmental &amp; Volunteer Activities</h2>
+                                    <span class="badge badge-eco" id="adminCommunityBadge">0 activities</span>
+                                </div>
+                                <div class="table-wrap">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Activity</th>
+                                                <th>Category</th>
+                                                <th>When &amp; Where</th>
+                                                <th>Volunteers</th>
+                                                <th>Impact</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="adminCommunityBody"></tbody>
+                                    </table>
+                                </div>
+                            </section>
+
+                            <aside class="card">
+                                <div class="card-header">
+                                    <h2 id="commFormTitle">Create Community Activity</h2>
+                                    <button type="button" class="btn btn-sm btn-ghost hidden" id="resetCommFormBtn">New</button>
+                                </div>
+                                <div id="commAdminFormAlert" class="alert hidden" role="status"></div>
+                                <form id="adminCommunityForm" novalidate>
+                                    <input type="hidden" id="commEditId">
+                                    <div class="form-group">
+                                        <label class="form-label" for="commCatSelect">Category</label>
+                                        <select id="commCatSelect" class="form-control" required></select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="commActTitle">Title</label>
+                                        <input type="text" id="commActTitle" class="form-control" placeholder="Sunday Riverfront Cleanup" required>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label" for="commActDate">Date</label>
+                                            <input type="date" id="commActDate" class="form-control" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="commActTime">Start Time</label>
+                                            <input type="text" id="commActTime" class="form-control" value="07:00" placeholder="07:00" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="commActLocation">Location</label>
+                                        <input type="text" id="commActLocation" class="form-control" placeholder="Lake Promenade Gate 1" required>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label" for="commWaterBody">River / Lake Name (optional)</label>
+                                            <input type="text" id="commWaterBody" class="form-control" placeholder="Ulsoor Lake">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="commMeetingPoint">Meeting Point</label>
+                                            <input type="text" id="commMeetingPoint" class="form-control" placeholder="North Pavilion">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label" for="commOrganizer">Organizer Name</label>
+                                            <input type="text" id="commOrganizer" class="form-control" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="commContact">Organizer Contact</label>
+                                            <input type="text" id="commContact" class="form-control" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label class="form-label" for="commCapacity">Max Volunteer Capacity</label>
+                                            <input type="number" id="commCapacity" class="form-control" min="1" value="40" required>
+                                        </div>
+                                        <div class="form-group" style="display:flex; align-items:flex-end; padding-bottom:0.5rem;">
+                                            <label><input type="checkbox" id="commFeaturedCheck"> Featured Drive</label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="commSafety">Safety Instructions</label>
+                                        <textarea id="commSafety" class="form-control" rows="2" placeholder="Wear footwear &amp; gloves; avoid unsafe water..."></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="commDesc">Description</label>
+                                        <textarea id="commDesc" class="form-control" rows="2" required></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="commImageInput">Activity Image (optional PNG/JPG/WEBP)</label>
+                                        <input type="file" id="commImageInput" class="form-control" accept="image/png,image/jpeg,image/webp">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-block" id="saveCommActivityBtn">Publish Community Activity</button>
+                                </form>
+                            </aside>
+                        </div>
+                    </section>
+
+                    <!-- VIEW 9: ADMIN RUN TRACKER MANAGEMENT -->
+                    <section class="admin-view hidden" data-view-panel="run-tracker">
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h2>Run Tracker Management</h2>
+                                    <p class="section-sub" style="margin:0;">Inspect GPS-tracked runs. Unsubmitted personal GPS tracks keep raw coordinates private.</p>
+                                </div>
+                                <span class="badge badge-info" id="adminGpsRunsBadge">0 GPS Runs</span>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Runner</th>
+                                            <th>Event / Category</th>
+                                            <th>Distance</th>
+                                            <th>Duration / Pace</th>
+                                            <th>Steps</th>
+                                            <th>Emergency</th>
+                                            <th>Submission</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminGpsRunsBody">
+                                        <tr><td colspan="8" style="text-align:center;">Loading GPS runs...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- VIEW 10: EMERGENCY & MEDICAL SUPPORT CONFIGURATION -->
+                    <section class="admin-view hidden" data-view-panel="emergency">
+                        <div class="card" style="margin-bottom:1.25rem;">
+                            <div class="card-header">
+                                <h2>Emergency Helplines &amp; Medical Guidance Config</h2>
+                                <span class="badge badge-danger">RUNSAFE CONFIG</span>
+                            </div>
+                            <div id="adminSafetyConfigAlert" class="alert hidden" role="status"></div>
+                            <form id="adminSafetyConfigForm" novalidate>
+                                <div class="form-grid-3">
+                                    <div class="form-group">
+                                        <label class="form-label" for="scRegionLabel">Region / Country Label *</label>
+                                        <input type="text" id="scRegionLabel" class="form-control" required maxlength="120">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="scEmergencyNum">Emergency Services Number *</label>
+                                        <input type="text" id="scEmergencyNum" class="form-control" required maxlength="30">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="scAmbulanceNum">Ambulance Number *</label>
+                                        <input type="text" id="scAmbulanceNum" class="form-control" required maxlength="30">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="scAvailabilityNotice">Availability / Regional Notice *</label>
+                                    <textarea id="scAvailabilityNotice" class="form-control" rows="2" required maxlength="500"></textarea>
+                                </div>
+                                <div class="form-grid-2">
+                                    <div class="form-group">
+                                        <label class="form-label" for="scFirstAid">General First-Aid Guidance *</label>
+                                        <textarea id="scFirstAid" class="form-control" rows="3" required maxlength="2000"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="scHeatSigns">Heat Exhaustion Signs *</label>
+                                        <textarea id="scHeatSigns" class="form-control" rows="3" required maxlength="1500"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="scDehydrationSigns">Dehydration Signs *</label>
+                                        <textarea id="scDehydrationSigns" class="form-control" rows="3" required maxlength="1500"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="scWhenToStop">When To Stop Running *</label>
+                                        <textarea id="scWhenToStop" class="form-control" rows="3" required maxlength="1500"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="scSeekHelp">Medical Disclaimer &amp; Seeking Help *</label>
+                                        <textarea id="scSeekHelp" class="form-control" rows="2" required maxlength="1500"></textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label" for="scInstructions">Emergency Action Steps *</label>
+                                        <textarea id="scInstructions" class="form-control" rows="2" required maxlength="1500"></textarea>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" id="saveSafetyConfigBtn">Save Emergency Configuration</button>
+                            </form>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Sanitized Emergency Assistance Log</h3>
+                                    <p class="section-sub" style="margin:0;">Privacy-protected: omits participants' ICE phone numbers and exact private GPS coordinates.</p>
+                                </div>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Runner</th>
+                                            <th>Action Type</th>
+                                            <th>Run ID</th>
+                                            <th>Location Shared?</th>
+                                            <th>Status</th>
+                                            <th>Requested At</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminSafetyIncidentsBody">
+                                        <tr><td colspan="6" style="text-align:center;">No emergency assistance requests logged.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- VIEW 11: COMMUNITY SAFETY & ACCOUNT MODERATION -->
+                    <section class="admin-view hidden" data-view-panel="safety">
+                        <div class="card" style="margin-bottom:1.25rem;">
+                            <div class="card-header">
+                                <h2>Reported Users &amp; Safety Moderation</h2>
+                                <span class="badge badge-warning" id="adminReportsBadge">0 Reports</span>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Reported Runner</th>
+                                            <th>Reporter</th>
+                                            <th>Reason &amp; Details</th>
+                                            <th>Status</th>
+                                            <th>Account State</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminSafetyReportsBody">
+                                        <tr><td colspan="6" style="text-align:center;">No safety reports found.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Participant Account Restriction Controls</h2>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Participant</th>
+                                            <th>City</th>
+                                            <th>Status</th>
+                                            <th>Moderation Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminAccountSafetyBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- VIEW 12: BUDDY & GROUP RUN MANAGEMENT -->
+                    <section class="admin-view hidden" data-view-panel="buddy">
+                        <div class="card" style="margin-bottom:1.25rem;">
+                            <div class="card-header">
+                                <h2>Group Runs Moderation</h2>
+                                <span class="badge badge-info" id="adminBuddyGroupsBadge">0 Groups</span>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Group Run</th>
+                                            <th>Organizer</th>
+                                            <th>Schedule &amp; Meeting Point</th>
+                                            <th>Members</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminBuddyGroupsBody">
+                                        <tr><td colspan="6" style="text-align:center;">Loading group runs...</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Run With Me Buddy Profiles</h2>
+                            </div>
+                            <div class="table-wrap">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Display Name</th>
+                                            <th>City / Area</th>
+                                            <th>Pace &amp; Distance</th>
+                                            <th>Visible</th>
+                                            <th>Reports</th>
+                                            <th>Account</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminBuddyProfilesBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- VIEW 13: ADMIN PROFILE & SESSION -->
+                    <section class="admin-view hidden" data-view-panel="profile">
+                        <div class="card" style="max-width: 640px;">
+                            <div class="card-header">
+                                <h2>Administrator Profile &amp; Security Session</h2>
+                                <span class="badge badge-demo">ROLE: ADMIN</span>
+                            </div>
+                            <div style="display: grid; gap: 0.9rem; margin-bottom: 1.5rem;">
+                                <div>
+                                    <span class="stat-label">Full Name</span>
+                                    <div style="font-weight: 700; font-size: 1.05rem;" id="profileAdminName">—</div>
+                                </div>
+                                <div>
+                                    <span class="stat-label">Email Address</span>
+                                    <div class="mono" id="profileAdminEmail">—</div>
+                                </div>
+                                <div>
+                                    <span class="stat-label">Assigned Role</span>
+                                    <div><span class="badge badge-demo" id="profileAdminRole">ADMIN</span></div>
+                                </div>
+                                <div>
+                                    <span class="stat-label">Account Created</span>
+                                    <div class="mono" id="profileAdminJoined">—</div>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                                <button type="button" class="btn btn-danger" id="profileLogoutBtn">Log Out</button>
+                                <a href="index.html" class="btn btn-outline">Return to Home</a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Admin GPS Route Inspection Modal -->
+    <div id="adminGpsRouteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminGpsModalHeading">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header">
+                <h3 id="adminGpsModalHeading">Submitted GPS Run Route</h3>
+                <button type="button" class="modal-close" id="closeAdminGpsModalBtn">&times;</button>
+            </div>
+            <div id="adminGpsModalMeta" class="section-sub" style="margin-bottom:0.75rem;"></div>
+            <div class="route-canvas-wrap">
+                <canvas id="adminGpsRouteCanvas" class="route-canvas"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Review & Proof Inspection Modal -->
+    <div id="adminReviewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header">
+                <h3 id="reviewModalTitle">Inspect Proof &amp; Verify Run</h3>
+                <button type="button" class="modal-close" id="closeReviewModalBtn" aria-label="Close modal">&times;</button>
+            </div>
+
+            <div id="reviewModalAlert" class="alert hidden" role="status"></div>
+
+            <div id="reviewSummary" class="alert alert-info"></div>
+            <img id="reviewProofImg" alt="Participant proof screenshot" style="width: 100%; max-height: 340px; object-fit: contain; border-radius: 8px; background: #08090C; margin-bottom: 1rem;">
+
+            <form id="reviewDecisionForm" novalidate>
+                <input type="hidden" id="reviewSubmissionId">
+                <div class="form-group">
+                    <label class="form-label" for="reviewNoteInput">Verification / Rejection Note</label>
+                    <input type="text" id="reviewNoteInput" class="form-control" placeholder="Required if rejecting; optional comment when approving.">
+                    <span class="field-error" id="reviewNoteInputError"></span>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 0.75rem; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-danger" id="rejectRunBtn">Reject Submission</button>
+                    <button type="button" class="btn btn-success" id="approveRunBtn">Approve Submission</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Virtual Event Modal -->
+    <div id="editEventModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editEventModalTitle">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="editEventModalTitle">Edit Virtual Event</h3>
+                <button type="button" class="modal-close" id="closeEditEventModalBtn" aria-label="Close modal">&times;</button>
+            </div>
+
+            <div id="editEventAlert" class="alert hidden" role="status"></div>
+
+            <form id="editEventForm" novalidate>
+                <input type="hidden" id="editEventId">
+                <div class="form-group">
+                    <label class="form-label" for="editEvTitle">Event Title</label>
+                    <input type="text" id="editEvTitle" class="form-control" required>
+                    <span class="field-error" id="editEvTitleError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="editEvSubtitle">Series Subtitle</label>
+                    <input type="text" id="editEvSubtitle" class="form-control">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="editEvStartDate">Start Date</label>
+                        <input type="date" id="editEvStartDate" class="form-control" required>
+                        <span class="field-error" id="editEvStartDateError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editEvEndDate">End Date</label>
+                        <input type="date" id="editEvEndDate" class="form-control" required>
+                        <span class="field-error" id="editEvEndDateError"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="editEvStatus">Status</label>
+                    <select id="editEvStatus" class="form-control">
+                        <option value="OPEN">OPEN</option>
+                        <option value="UPCOMING">UPCOMING</option>
+                        <option value="CLOSED">CLOSED</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <span class="form-label">Supported Distances</span>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                        <label><input type="checkbox" name="editEvDistances" value="5K"> 5K</label>
+                        <label><input type="checkbox" name="editEvDistances" value="10K"> 10K</label>
+                        <label><input type="checkbox" name="editEvDistances" value="21.1K"> 21.1K</label>
+                        <label><input type="checkbox" name="editEvDistances" value="42.2K"> 42.2K</label>
+                    </div>
+                    <span class="field-error" id="editEvDistancesError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="editEvDescription">Description</label>
+                    <textarea id="editEvDescription" class="form-control" rows="3" required></textarea>
+                    <span class="field-error" id="editEvDescriptionError"></span>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="cancelEditEventBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveEditEventBtn">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Event Confirmation Modal -->
+    <div id="deleteEventModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteEventModalTitle">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="deleteEventModalTitle">Confirm Event Deletion</h3>
+                <button type="button" class="modal-close" id="closeDeleteEventModalBtn" aria-label="Close modal">&times;</button>
+            </div>
+            <div id="deleteEventAlert" class="alert hidden" role="status"></div>
+            <p id="deleteEventConfirmText" class="section-sub" style="margin-top: 0;">
+                Deleting this event will permanently remove it along with its linked registrations, submissions, and certificates.
+            </p>
+            <input type="hidden" id="deleteEventId">
+            <div class="modal-actions">
+                <button type="button" class="btn btn-ghost" id="cancelDeleteEventBtn">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteEventBtn">Delete Event</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Community Volunteers & Impact Verification Modal -->
+    <div id="communityVolunteersModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="volModalTitle">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header">
+                <h3 id="volModalTitle">Registered Volunteers</h3>
+                <button type="button" class="modal-close" id="closeVolModalBtn" aria-label="Close modal">&times;</button>
+            </div>
+            <div id="volModalAlert" class="alert hidden" role="status"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; flex-wrap:wrap; gap:0.5rem;">
+                <span class="section-sub" id="volModalSubtitle" style="margin:0;">—</span>
+                <button type="button" class="btn btn-sm btn-outline" id="exportVolunteersCsvBtn">Export CSV</button>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Volunteer</th>
+                            <th>Status</th>
+                            <th>Trees</th>
+                            <th>Cleanup</th>
+                            <th>Verify Participation</th>
+                        </tr>
+                    </thead>
+                    <tbody id="volModalTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Record Activity Environmental Impact Modal -->
+    <div id="communityImpactModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="impactModalTitle">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="impactModalTitle">Record Verified Activity Impact</h3>
+                <button type="button" class="modal-close" id="closeImpactModalBtn" aria-label="Close modal">&times;</button>
+            </div>
+            <div id="impactModalAlert" class="alert hidden" role="status"></div>
+            <form id="recordImpactForm" novalidate>
+                <input type="hidden" id="impactActivityId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="impactTreesInput">Actual Trees Planted</label>
+                        <input type="number" id="impactTreesInput" class="form-control" min="0" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="impactWasteInput">Waste Collected (kg)</label>
+                        <input type="number" id="impactWasteInput" class="form-control" step="0.1" min="0" value="0">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="impactHoursInput">Volunteer Hours</label>
+                        <input type="number" id="impactHoursInput" class="form-control" step="0.5" min="0" value="2">
+                    </div>
+                    <div class="form-group" style="display:flex; align-items:flex-end; padding-bottom:0.5rem;">
+                        <label><input type="checkbox" id="impactCompleteCheck" checked> Mark Activity Completed</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="impactNotesInput">Cleanup / Plantation Summary</label>
+                    <textarea id="impactNotesInput" class="form-control" rows="2" placeholder="Verified sapling count or bags of waste removed..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="cancelImpactModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveImpactBtn">Save Verified Impact</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <span>StridePulse · Virtual Run Management &amp; Participant Tracking System</span>
+            <div class="footer-links">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="leaderboard.html">Leaderboard</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/pages/admin.js?v=20261129"></script>
+</body>
+</html>

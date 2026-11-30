@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participant Dashboard — StridePulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=20261129">
+    <link rel="stylesheet" href="css/pages.css?v=20261129">
+    <style>html, body { background-color: #101114; color: #FFFFFF; }</style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand" aria-label="StridePulse Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 17L10 7L14 13L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="20" cy="5" r="2.2" fill="#2F8CFF"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>StridePulse</strong>
+                    <small>Virtual Run Platform</small>
+                </span>
+            </a>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="run-tracker.html">Run Tracker</a>
+                <a href="submit-run.html">Submit Run</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="community.html">Community Impact</a>
+                <a href="run-with-me.html">Run With Me</a>
+                <a href="certificate.html">Certificates</a>
+                <a href="admin.html">Admin</a>
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-sm btn-ghost">Log In</a>
+                    <a href="register.html" class="btn btn-sm btn-primary">Join Free</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <div class="container page-banner-inner">
+            <div>
+                <span class="page-kicker">ATHLETE TELEMETRY</span>
+                <h1 id="runnerGreeting">Participant Dashboard</h1>
+                <p id="runnerProfileMeta">Loading your verified activity summary...</p>
+            </div>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <button type="button" class="btn btn-emergency" id="dashboardEmergencyBtn">Emergency Assistance</button>
+                <a href="run-tracker.html" class="btn btn-outline">Start GPS Run</a>
+                <a href="submit-run.html" class="btn btn-primary">+ Submit Run Proof</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="section">
+        <div class="container" id="dashboardContent">
+            <div id="dashboardOfflineBanner" class="hidden"></div>
+            <div id="dashboardAlert" class="alert hidden" role="status"></div>
+
+            <!-- Running Statistics Cards -->
+            <section class="stats-grid" aria-label="Running Statistics" data-reveal>
+                <article class="stat-card is-floating">
+                    <span class="stat-label">Total Distance Covered</span>
+                    <strong class="stat-value" id="statApprovedKm">0.0 km</strong>
+                    <span class="stat-meta" id="statDistanceMeta">Verified runs</span>
+                </article>
+                <article class="stat-card is-floating">
+                    <span class="stat-label">Total Running Time</span>
+                    <strong class="stat-value mono" id="statTotalTime">00:00:00</strong>
+                    <span class="stat-meta">Official logged duration</span>
+                </article>
+                <article class="stat-card is-floating">
+                    <span class="stat-label">Completed Events</span>
+                    <strong class="stat-value" id="statApprovedCount">0</strong>
+                    <span class="stat-meta">Approved &amp; certified</span>
+                </article>
+                <article class="stat-card is-floating">
+                    <span class="stat-label">Current Streak</span>
+                    <strong class="stat-value" id="statStreakDays">0 days</strong>
+                    <span class="stat-meta">Active running consistency</span>
+                </article>
+            </section>
+
+            <!-- Weekly Distance Chart & Personal Bests / Goal Progress -->
+            <div class="dashboard-grid" data-reveal data-reveal-delay="80">
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Weekly Distance Chart</h2>
+                        <span class="badge badge-info" id="weeklyChartTotalBadge">0.0 km this week</span>
+                    </div>
+                    <div class="weekly-chart" id="weeklyDistanceChart" aria-label="Weekly distance bar chart"></div>
+                </section>
+
+                <aside class="card" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div class="card-header" style="margin-bottom: 0;">
+                        <h2>Personal Bests &amp; Goal</h2>
+                        <span class="badge badge-info" id="runnerRoleBadge">PARTICIPANT</span>
+                    </div>
+
+                    <div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.35rem;">
+                            <span style="color: var(--text-secondary);">50 km Season Target</span>
+                            <strong class="mono" id="goalProgressText">0 / 50 km</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="goalProgressBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="enrolled-item">
+                        <span class="section-sub" style="margin:0;">Longest Verified Run</span>
+                        <strong class="mono" id="pbLongestRun">—</strong>
+                    </div>
+                    <div class="enrolled-item">
+                        <span class="section-sub" style="margin:0;">Fastest Avg Pace</span>
+                        <strong class="mono" id="pbFastestPace" style="color: var(--accent-orange);">—</strong>
+                    </div>
+                    <div class="enrolled-item">
+                        <span class="section-sub" style="margin:0;">Runner Profile</span>
+                        <strong id="profileSummaryText" style="font-size: 0.85rem;">—</strong>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Enrolled Events, Achievement Badges & Leaderboard Preview -->
+            <div class="dashboard-grid" data-reveal data-reveal-delay="120">
+                <section class="card">
+                    <div class="card-header">
+                        <h2>My Registered Events</h2>
+                        <a href="events.html" class="btn btn-sm btn-outline">Join Another</a>
+                    </div>
+                    <div class="enrolled-list" id="enrolledEventsList"></div>
+                </section>
+
+                <aside class="card">
+                    <div class="card-header">
+                        <h2>Achievement Badges</h2>
+                        <span class="badge badge-open" id="badgesCountLabel">0 / 4</span>
+                    </div>
+                    <div class="badge-shelf" id="achievementBadgesGrid"></div>
+                </aside>
+            </div>
+
+            <!-- Leaderboard Preview -->
+            <section class="card" style="margin-bottom: 1.65rem;" data-reveal>
+                <div class="card-header">
+                    <h2>Leaderboard Preview (Top Verified Finishers)</h2>
+                    <a href="leaderboard.html" class="btn btn-sm btn-secondary">Full Leaderboard</a>
+                </div>
+                <div class="podium-grid" id="dashboardLeaderboardPreview" style="margin-bottom: 0;"></div>
+            </section>
+
+            <!-- Running Activity History -->
+            <section class="card" data-reveal>
+                <div class="card-header">
+                    <h2>Running Activity History</h2>
+                    <select id="historyStatusFilter" class="form-control" style="width: auto; min-width: 155px;" aria-label="Filter run history by status">
+                        <option value="">All Statuses</option>
+                        <option value="APPROVED">Approved</option>
+                        <option value="PENDING">Pending</option>
+                        <option value="REJECTED">Rejected</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Event</th>
+                                <th>Category</th>
+                                <th>Distance</th>
+                                <th>Duration</th>
+                                <th>Pace</th>
+                                <th>Telemetry</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="runHistoryTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Community Impact Participation Section -->
+            <section class="card" style="margin-top: 1.65rem;" data-reveal>
+                <div class="card-header">
+                    <div>
+                        <span class="badge badge-eco" style="margin-bottom: 0.35rem;">ENVIRONMENTAL VOLUNTEERING</span>
+                        <h2 style="margin: 0;">My Community Impact</h2>
+                    </div>
+                    <a href="community.html" class="btn btn-sm btn-outline">Browse Activities</a>
+                </div>
+
+                <div class="stats-grid" style="margin-bottom: 1.25rem;">
+                    <article class="stat-card">
+                        <span class="stat-label">Activities Joined</span>
+                        <strong class="stat-value" id="commStatJoined">0</strong>
+                        <span class="stat-meta">Active volunteer signups</span>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Upcoming Drives</span>
+                        <strong class="stat-value" id="commStatUpcoming">0</strong>
+                        <span class="stat-meta">Scheduled volunteering</span>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Verified Trees Planted</span>
+                        <strong class="stat-value" id="commStatTrees" style="color: #86EFAC;">0</strong>
+                        <span class="stat-meta">Admin-verified only</span>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Verified Cleanups</span>
+                        <strong class="stat-value" id="commStatCleanups" style="color: #86EFAC;">0</strong>
+                        <span class="stat-meta">Completed cleanup participation</span>
+                    </article>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Activity</th>
+                                <th>Category</th>
+                                <th>Date &amp; Location</th>
+                                <th>Participation</th>
+                                <th>Verified Impact</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="communityHistoryBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Proof & GPS Route Preview Modal -->
+    <div id="proofPreviewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="proofModalTitle">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header">
+                <h3 id="proofModalTitle">Submitted Activity Proof &amp; Telemetry</h3>
+                <button type="button" class="modal-close" id="closeProofModalBtn" aria-label="Close modal">&times;</button>
+            </div>
+            <img id="proofModalImg" alt="Uploaded running proof screenshot" class="hidden" style="width: 100%; max-height: 360px; object-fit: contain; border-radius: 10px; background: #08090C; margin-bottom: 0.75rem;">
+            <div id="proofModalRouteWrap" class="route-canvas-wrap hidden" style="margin-bottom: 0.75rem;">
+                <canvas id="proofModalRouteCanvas" class="route-canvas"></canvas>
+            </div>
+            <p id="proofModalNote" class="section-sub" style="margin-top: 0.5rem;"></p>
+            <div style="display:flex; justify-content:flex-end; margin-top:0.85rem;">
+                <button type="button" class="btn btn-emergency btn-sm" id="proofModalEmergencyBtn">Emergency Assistance &amp; Medical Support</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Digital Completion Certificate Modal -->
+    <div id="certificateModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="certTitle">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header no-print">
+                <h3 id="certTitle">Official Digital Completion Certificate</h3>
+                <button type="button" class="modal-close" id="closeCertModalBtn" aria-label="Close modal">&times;</button>
+            </div>
+
+            <div class="certificate-sheet">
+                <div class="certificate-brand">STRIDEPULSE · VERIFIED VIRTUAL FINISH</div>
+                <h2 class="certificate-title">Certificate of Completion</h2>
+                <p style="margin: 0; color: #475569;">This certifies that</p>
+                <div class="certificate-runner" id="certRunnerName">—</div>
+                <p style="margin: 0; color: #475569;">
+                    has officially completed and verified the virtual running challenge<br>
+                    <strong id="certEventName" style="color: #101114;">—</strong>
+                </p>
+
+                <div class="certificate-stats">
+                    <div>
+                        <span>Verified Distance</span>
+                        <strong id="certDistance">—</strong>
+                    </div>
+                    <div>
+                        <span>Official Time</span>
+                        <strong id="certDuration">—</strong>
+                    </div>
+                    <div>
+                        <span>Completion Date</span>
+                        <strong id="certDate">—</strong>
+                    </div>
+                </div>
+
+                <p class="mono" style="font-size: 0.78rem; color: #475569; margin: 0;">
+                    Verification ID: <strong id="certCode">—</strong>
+                </p>
+            </div>
+
+            <div class="no-print" style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem; flex-wrap: wrap;">
+                <button type="button" class="btn btn-outline" id="closeCertFooterBtn">Close</button>
+                <button type="button" class="btn btn-outline" id="printCertBtn">Print View</button>
+                <button type="button" class="btn btn-primary" id="downloadCertPdfBtn">Download PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <span>StridePulse · Virtual Run Management &amp; Participant Tracking System</span>
+            <div class="footer-links">
+                <a href="events.html">Events</a>
+                <a href="run-tracker.html">Run Tracker</a>
+                <a href="submit-run.html">Submit Run</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="community.html">Community Impact</a>
+                <a href="run-with-me.html">Run With Me</a>
+                <a href="certificate.html">Certificates</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/pages/dashboard.js?v=20261129"></script>
+</body>
+</html>

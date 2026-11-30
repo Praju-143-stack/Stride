@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Events — StridePulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=20261129b">
+    <link rel="stylesheet" href="css/pages.css?v=20261129b">
+    <style>html, body { background-color: #101114; color: #FFFFFF; }</style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand" aria-label="StridePulse Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 17L10 7L14 13L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="20" cy="5" r="2.2" fill="#2F8CFF"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>StridePulse</strong>
+                    <small>Virtual Run Platform</small>
+                </span>
+            </a>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="run-tracker.html">Run Tracker</a>
+                <a href="submit-run.html">Submit Run</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="community.html">Community Impact</a>
+                <a href="run-with-me.html">Run With Me</a>
+                <a href="certificate.html">Certificates</a>
+                <a href="admin.html">Admin</a>
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-sm btn-ghost">Log In</a>
+                    <a href="register.html" class="btn btn-sm btn-primary">Join Free</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <div class="container page-banner-inner">
+            <div>
+                <span class="page-kicker">VIRTUAL RACE CALENDAR</span>
+                <h1>Explore Running Events</h1>
+                <p>Filter by status, distance tier, or keyword—inspect race rules and register in seconds.</p>
+            </div>
+            <a href="submit-run.html" class="btn btn-primary">Submit Completed Run</a>
+        </div>
+    </section>
+
+    <main class="section">
+        <div class="container">
+            <div id="eventsOfflineBanner" class="hidden"></div>
+            <div id="eventsAlert" class="alert hidden" role="status"></div>
+
+            <div class="filter-bar">
+                <input type="search" id="eventSearchInput" class="form-control search-input" placeholder="Search events by name, series, or description..." aria-label="Search events">
+                <select id="eventStatusFilter" class="form-control" style="width: auto; min-width: 155px;" aria-label="Filter by category status">
+                    <option value="">All Statuses</option>
+                    <option value="OPEN">Open</option>
+                    <option value="UPCOMING">Upcoming</option>
+                    <option value="CLOSED">Closed</option>
+                </select>
+                <select id="eventDistanceFilter" class="form-control" style="width: auto; min-width: 165px;" aria-label="Filter by distance">
+                    <option value="">All Distances</option>
+                    <option value="5K">5K</option>
+                    <option value="10K">10K</option>
+                    <option value="21.1K">21.1K (Half)</option>
+                    <option value="42.2K">42.2K (Full)</option>
+                </select>
+                <button type="button" class="btn btn-outline" id="resetEventFiltersBtn">Reset</button>
+            </div>
+
+            <div class="card-grid-3" id="eventsGrid">
+                <div class="skeleton skeleton-card"></div>
+                <div class="skeleton skeleton-card"></div>
+                <div class="skeleton skeleton-card"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Event Detail Modal -->
+    <div id="eventDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailEventTitle">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header">
+                <h3 id="detailEventTitle">Event Details</h3>
+                <button type="button" class="modal-close" id="closeDetailModalBtn" aria-label="Close modal">&times;</button>
+            </div>
+
+            <img id="detailEventImage" alt="Event cover" style="width: 100%; height: 220px; object-fit: cover; border-radius: 10px; margin-bottom: 1.1rem;">
+            <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-bottom: 0.85rem;">
+                <span id="detailEventStatus" class="badge"></span>
+                <span id="detailEventParticipants" class="badge badge-info"></span>
+                <span id="detailEventDates" class="mono" style="font-size: 0.82rem; color: var(--text-secondary);"></span>
+            </div>
+            <p id="detailEventDescription" class="section-sub" style="margin-bottom: 1rem;"></p>
+            <div id="detailEventDistances" class="distance-pills"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" id="closeDetailFooterBtn">Close</button>
+                <button type="button" class="btn btn-primary" id="detailRegisterBtn">Select Distance &amp; Register</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Registration Modal -->
+    <div id="eventRegisterModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalEventTitle">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <div>
+                    <span class="page-kicker" style="margin-bottom: 0.15rem;">EVENT ENROLLMENT</span>
+                    <h3 id="modalEventTitle">Register for Event</h3>
+                </div>
+                <button type="button" class="modal-close" id="closeRegModalBtn" aria-label="Close modal">&times;</button>
+            </div>
+
+            <div id="regModalAlert" class="alert hidden" role="status" aria-live="polite"></div>
+
+            <form id="eventRegistrationForm" novalidate>
+                <input type="hidden" id="modalEventId">
+                <p id="modalEventSummary" class="section-sub" style="margin: 0 0 1.2rem;"></p>
+
+                <div class="form-group">
+                    <label class="form-label" for="modalDistanceSelect">Select Running Distance</label>
+                    <select id="modalDistanceSelect" class="form-control" required></select>
+                    <span class="field-hint">Your distance category locks in your verified leaderboard division.</span>
+                    <span class="field-error" id="modalDistanceSelectError"></span>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" id="cancelRegModalBtn">Cancel</button>
+                    <a href="login.html" class="btn btn-primary hidden" id="regModalLoginLink">Sign In to Register</a>
+                    <button type="button" class="btn btn-outline hidden" id="regModalRetryBtn">Retry Backend</button>
+                    <button type="submit" class="btn btn-primary" id="confirmRegBtn">Confirm Registration</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <span>StridePulse · Virtual Run Management &amp; Participant Tracking System</span>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="leaderboard.html">Leaderboard</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/pages/events.js?v=20261129b"></script>
+</body>
+</html>

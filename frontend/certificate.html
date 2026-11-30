@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Completion Certificates — StridePulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=20261129">
+    <link rel="stylesheet" href="css/pages.css?v=20261129">
+    <style>html, body { background-color: #101114; color: #FFFFFF; }</style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand" aria-label="StridePulse Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 17L10 7L14 13L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="20" cy="5" r="2.2" fill="#2F8CFF"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>StridePulse</strong>
+                    <small>Virtual Run Platform</small>
+                </span>
+            </a>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="run-tracker.html">Run Tracker</a>
+                <a href="submit-run.html">Submit Run</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="community.html">Community Impact</a>
+                <a href="run-with-me.html">Run With Me</a>
+                <a href="certificate.html">Certificates</a>
+                <a href="admin.html">Admin</a>
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-sm btn-ghost">Log In</a>
+                    <a href="register.html" class="btn btn-sm btn-primary">Join Free</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <div class="container page-banner-inner">
+            <div>
+                <span class="page-kicker">VERIFIED CREDENTIALS</span>
+                <h1>Certificate Gallery &amp; Verification</h1>
+                <p>Download official PDF completion certificates or verify any unique certificate ID publicly.</p>
+            </div>
+            <a href="dashboard.html" class="btn btn-ghost">Back to Dashboard</a>
+        </div>
+    </section>
+
+    <main class="section">
+        <div class="container" id="certificateContent">
+            <div id="certOfflineBanner" class="hidden"></div>
+            <div id="certAlert" class="alert hidden" role="status"></div>
+
+            <div class="dashboard-grid" data-reveal>
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Completed Event Certificates</h2>
+                        <span class="badge badge-approved" id="certGalleryBadge">Verified Runs</span>
+                    </div>
+                    <div id="myCertificatesList" class="enrolled-list">
+                        <div class="skeleton skeleton-line"></div>
+                        <div class="skeleton skeleton-line"></div>
+                    </div>
+                </section>
+
+                <aside class="card">
+                    <div class="card-header">
+                        <h2>Verify by Certificate ID</h2>
+                    </div>
+                    <form id="certLookupForm" novalidate>
+                        <div class="form-group">
+                            <label class="form-label" for="certCodeInput">Certificate Number</label>
+                            <input type="text" id="certCodeInput" class="form-control mono" placeholder="SP-2026-00001" required>
+                            <span class="field-error" id="certCodeInputError"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block" id="certLookupBtn">
+                            Verify Certificate
+                        </button>
+                    </form>
+                </aside>
+            </div>
+
+            <section id="activeCertificateSection" class="card hidden">
+                <div class="card-header no-print">
+                    <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                        <h2 style="margin:0;">Official Certificate Preview</h2>
+                        <span class="badge badge-approved" id="certVerifiedBadge">VERIFIED</span>
+                    </div>
+                    <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                        <button type="button" class="btn btn-outline btn-sm" id="printActiveCertBtn">Print View</button>
+                        <button type="button" class="btn btn-primary btn-sm hidden" id="downloadActivePdfBtn">Download PDF</button>
+                    </div>
+                </div>
+
+                <div id="certificateModal" style="position: static; background: none; padding: 0;">
+                    <div class="certificate-sheet">
+                        <div class="certificate-brand">STRIDEPULSE · VERIFIED VIRTUAL FINISH</div>
+                        <h2 class="certificate-title">Certificate of Completion</h2>
+                        <p style="margin: 0; color: #475569;">This certifies that</p>
+                        <div class="certificate-runner" id="certRunnerName">—</div>
+                        <p style="margin: 0; color: #475569;">
+                            has officially completed and verified the virtual running challenge<br>
+                            <strong id="certEventName" style="color: #101114;">—</strong>
+                        </p>
+
+                        <div class="certificate-stats">
+                            <div>
+                                <span>Verified Distance</span>
+                                <strong id="certDistance">—</strong>
+                            </div>
+                            <div>
+                                <span>Official Time</span>
+                                <strong id="certDuration">—</strong>
+                            </div>
+                            <div>
+                                <span>Completion Date</span>
+                                <strong id="certDate">—</strong>
+                            </div>
+                        </div>
+
+                        <p class="mono" style="font-size: 0.78rem; color: #475569; margin: 0;">
+                            Verification ID: <strong id="certNumber">—</strong> · Issued: <span id="certIssueDate">—</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <span>StridePulse · Virtual Run Management &amp; Participant Tracking System</span>
+            <div class="footer-links">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="leaderboard.html">Leaderboard</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/pages/certificate.js?v=20261129"></script>
+</body>
+</html>

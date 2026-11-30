@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Run With Me Buddy — StridePulse RunSafe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=20261130">
+    <link rel="stylesheet" href="css/pages.css?v=20261130">
+    <style>html, body { background-color: #101114; color: #FFFFFF; }</style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand" aria-label="StridePulse Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 17L10 7L14 13L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="20" cy="5" r="2.2" fill="#2F8CFF"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>StridePulse</strong>
+                    <small>Virtual Run Platform</small>
+                </span>
+            </a>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="run-tracker.html">Run Tracker</a>
+                <a href="submit-run.html">Submit Run</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="community.html">Community Impact</a>
+                <a href="run-with-me.html">Run With Me</a>
+                <a href="certificate.html">Certificates</a>
+                <a href="admin.html">Admin</a>
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-sm btn-ghost">Log In</a>
+                    <a href="register.html" class="btn btn-sm btn-primary">Join Free</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 2rem 0 3.5rem;">
+        <section class="page-head" style="display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap;">
+            <div>
+                <span class="kicker">RUNSAFE SOCIAL RUNNING</span>
+                <h1>Run With Me — Buddy &amp; Group Running</h1>
+                <p>Discover pace-matched running partners in public city areas, organize safe group runs, and share opt-in active location only during group runs.</p>
+            </div>
+            <div class="action-group">
+                <button type="button" class="btn btn-emergency btn-sm" id="buddyEmergencyBtn">Emergency Assistance</button>
+                <a href="run-tracker.html" class="btn btn-primary btn-sm">Open Run Tracker</a>
+            </div>
+        </section>
+
+        <div id="buddyStatusBox" class="alert hidden" role="status"></div>
+
+        <div class="safety-callout" style="margin-bottom: 1.25rem;">
+            <strong>Privacy &amp; Safety First:</strong> Never enter home addresses in your buddy profile. Only meet at public parks, tracks, or verified event hubs during daylight/well-lit hours. You can block or report any runner at any time.
+        </div>
+
+        <div class="pill-tabs" style="margin-bottom: 1.25rem;" role="tablist" aria-label="Run With Me sections">
+            <button type="button" class="pill-tab is-active" data-buddy-tab="discover">Discover Buddies</button>
+            <button type="button" class="pill-tab" data-buddy-tab="connections">Requests &amp; Buddies (<span id="buddyCountsPill">0</span>)</button>
+            <button type="button" class="pill-tab" data-buddy-tab="invitations">Run Invitations (<span id="inviteCountPill">0</span>)</button>
+            <button type="button" class="pill-tab" data-buddy-tab="groups">Group &amp; Active Runs</button>
+            <button type="button" class="pill-tab" data-buddy-tab="profile">My Buddy Profile</button>
+        </div>
+
+        <!-- TAB 1: DISCOVER BUDDIES -->
+        <section id="buddyPanelDiscover">
+            <form id="buddyFilterForm" class="panel" style="padding:1rem; margin-bottom:1.1rem;">
+                <div class="form-grid-3">
+                    <div class="form-group">
+                        <label for="bfCityArea">City / Public Area</label>
+                        <input type="text" id="bfCityArea" class="form-control" placeholder="e.g., Indiranagar, Marine Drive">
+                    </div>
+                    <div class="form-group">
+                        <label for="bfDistance">Preferred Distance</label>
+                        <select id="bfDistance" class="form-control">
+                            <option value="">All Distances</option>
+                            <option value="5 km">5 km</option>
+                            <option value="10 km">10 km</option>
+                            <option value="21 km">Half Marathon (21 km)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bfTime">Preferred Time</label>
+                        <select id="bfTime" class="form-control">
+                            <option value="">Any Time</option>
+                            <option value="MORNING">Morning</option>
+                            <option value="EVENING">Evening</option>
+                            <option value="FLEXIBLE">Flexible</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bfExperience">Experience Level</label>
+                        <select id="bfExperience" class="form-control">
+                            <option value="">All Levels</option>
+                            <option value="BEGINNER">Beginner</option>
+                            <option value="INTERMEDIATE">Intermediate</option>
+                            <option value="ADVANCED">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bfMinPace">Fastest Pace (min/km)</label>
+                        <input type="number" step="0.1" min="2" max="20" id="bfMinPace" class="form-control" placeholder="e.g., 4.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="bfMaxPace">Slowest Pace (min/km)</label>
+                        <input type="number" step="0.1" min="2" max="20" id="bfMaxPace" class="form-control" placeholder="e.g., 7.0">
+                    </div>
+                </div>
+                <div class="action-group" style="margin-top:0.75rem; justify-content:flex-end;">
+                    <button type="button" class="btn btn-ghost btn-sm" id="bfResetBtn">Reset Filters</button>
+                    <button type="submit" class="btn btn-primary btn-sm">Search Buddies</button>
+                </div>
+            </form>
+
+            <div id="buddyDiscoverGrid" class="buddy-grid"></div>
+        </section>
+
+        <!-- TAB 2: REQUESTS, CONNECTIONS & BLOCKED -->
+        <section id="buddyPanelConnections" class="hidden">
+            <div class="form-grid-2" style="margin-bottom:1.1rem;">
+                <div class="panel" style="padding:1.1rem;">
+                    <h3>Incoming Buddy Requests</h3>
+                    <div id="incomingRequestsList" style="margin-top:0.75rem;"></div>
+                </div>
+                <div class="panel" style="padding:1.1rem;">
+                    <h3>Outgoing Sent Requests</h3>
+                    <div id="outgoingRequestsList" style="margin-top:0.75rem;"></div>
+                </div>
+            </div>
+
+            <div class="panel" style="padding:1.1rem; margin-bottom:1.1rem;">
+                <h3>My Connected Running Buddies</h3>
+                <div id="connectedBuddiesGrid" class="buddy-grid" style="margin-top:0.75rem;"></div>
+            </div>
+
+            <div class="panel" style="padding:1.1rem;">
+                <h3>Blocked Accounts</h3>
+                <div id="blockedUsersList" style="margin-top:0.65rem;"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: RUN INVITATIONS -->
+        <section id="buddyPanelInvitations" class="hidden">
+            <div class="panel" style="padding:1.15rem; margin-bottom:1.1rem;">
+                <h3>Send Run Invitation to a Connected Buddy</h3>
+                <form id="sendInviteForm" class="form-grid-3" style="margin-top:0.75rem;" novalidate>
+                    <div class="form-group">
+                        <label for="invBuddySelect">Connected Buddy *</label>
+                        <select id="invBuddySelect" class="form-control" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="invRunTitle">Run Title *</label>
+                        <input type="text" id="invRunTitle" class="form-control" required maxlength="160" placeholder="Saturday Sunrise 5K">
+                    </div>
+                    <div class="form-group">
+                        <label for="invRunDate">Date *</label>
+                        <input type="date" id="invRunDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="invStartTime">Start Time *</label>
+                        <input type="time" id="invStartTime" class="form-control" value="06:15" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="invMeetingPoint">Public Meeting Point *</label>
+                        <input type="text" id="invMeetingPoint" class="form-control" required maxlength="250" placeholder="Cubbon Park Main Gate">
+                    </div>
+                    <div class="form-group">
+                        <label for="invTargetDistance">Target Distance *</label>
+                        <input type="text" id="invTargetDistance" class="form-control" required value="5 km">
+                    </div>
+                    <div class="form-group">
+                        <label for="invExpectedPace">Expected Pace *</label>
+                        <input type="text" id="invExpectedPace" class="form-control" required value="5:45 /km">
+                    </div>
+                    <div class="form-group">
+                        <label for="invVisibility">Visibility</label>
+                        <select id="invVisibility" class="form-control">
+                            <option value="PRIVATE">Private (Invite Only)</option>
+                            <option value="PUBLIC">Public</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display:flex; align-items:flex-end;">
+                        <button type="submit" class="btn btn-primary btn-block">Send Invitation</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="panel" style="padding:1.15rem;">
+                <h3>My Run Invitations</h3>
+                <div id="invitationsList" style="margin-top:0.75rem;"></div>
+            </div>
+        </section>
+
+        <!-- TAB 4: GROUP RUNS & ACTIVE BUDDY RUN -->
+        <section id="buddyPanelGroups" class="hidden">
+            <div class="panel" style="padding:1.15rem; margin-bottom:1.1rem;">
+                <h3>Schedule a Group Run (Public Meeting Point)</h3>
+                <form id="createGroupForm" class="form-grid-3" style="margin-top:0.75rem;" novalidate>
+                    <div class="form-group">
+                        <label for="grpTitle">Group Run Title *</label>
+                        <input type="text" id="grpTitle" class="form-control" required maxlength="160" placeholder="Sunday Cubbon Easy Pace 8K">
+                    </div>
+                    <div class="form-group">
+                        <label for="grpDate">Run Date *</label>
+                        <input type="date" id="grpDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="grpTime">Start Time *</label>
+                        <input type="time" id="grpTime" class="form-control" value="06:30" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="grpMeetingPoint">Public Meeting Point *</label>
+                        <input type="text" id="grpMeetingPoint" class="form-control" required maxlength="250" placeholder="Bandstand Entrance">
+                    </div>
+                    <div class="form-group">
+                        <label for="grpCityArea">City / Area *</label>
+                        <input type="text" id="grpCityArea" class="form-control" required maxlength="140" placeholder="Bengaluru Central">
+                    </div>
+                    <div class="form-group">
+                        <label for="grpDistance">Target Distance *</label>
+                        <input type="text" id="grpDistance" class="form-control" required value="8 km">
+                    </div>
+                    <div class="form-group">
+                        <label for="grpPace">Expected Pace *</label>
+                        <input type="text" id="grpPace" class="form-control" required value="6:00 /km">
+                    </div>
+                    <div class="form-group">
+                        <label for="grpMaxMembers">Max Members *</label>
+                        <input type="number" id="grpMaxMembers" class="form-control" min="2" max="100" value="15" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="grpVisibility">Visibility</label>
+                        <select id="grpVisibility" class="form-control">
+                            <option value="PUBLIC">Public (Discoverable)</option>
+                            <option value="PRIVATE">Private (Invite Only)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="grpRouteSummary">Planned Route Summary (Public landmarks)</label>
+                        <input type="text" id="grpRouteSummary" class="form-control" maxlength="500" placeholder="Park Gate -> Lake Loop -> Water Fountain -> Back to Gate">
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1; display:flex; justify-content:flex-end;">
+                        <button type="submit" class="btn btn-primary">Create Group Run</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="groupRunsList"></div>
+        </section>
+
+        <!-- TAB 5: MY BUDDY PROFILE -->
+        <section id="buddyPanelProfile" class="hidden">
+            <form id="myBuddyProfileForm" class="panel" style="padding:1.25rem; max-width:860px;" novalidate>
+                <h3>My Running Buddy Profile</h3>
+                <p class="text-muted" style="font-size:0.86rem; margin-bottom:1rem;">
+                    Only public running preferences and general city/park areas are shared with other runners when visibility is enabled.
+                </p>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="bpDisplayName">Display Name *</label>
+                        <input type="text" id="bpDisplayName" class="form-control" required maxlength="120">
+                    </div>
+                    <div class="form-group">
+                        <label for="bpCityArea">Public City / Running Area *</label>
+                        <input type="text" id="bpCityArea" class="form-control" required maxlength="140" placeholder="e.g., Bengaluru - Cubbon Park (NO home address)">
+                    </div>
+                    <div class="form-group">
+                        <label for="bpDistance">Preferred Distance *</label>
+                        <select id="bpDistance" class="form-control" required>
+                            <option value="5 km">5 km</option>
+                            <option value="10 km">10 km</option>
+                            <option value="15 km">15 km</option>
+                            <option value="21 km">Half Marathon (21 km)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bpPaceLabel">Pace Range Label *</label>
+                        <input type="text" id="bpPaceLabel" class="form-control" required maxlength="60" placeholder="e.g., 5:30 - 6:15 /km">
+                    </div>
+                    <div class="form-group">
+                        <label for="bpMinPace">Min Pace (min/km, faster) *</label>
+                        <input type="number" step="0.1" min="2" max="20" id="bpMinPace" class="form-control" required value="5.3">
+                    </div>
+                    <div class="form-group">
+                        <label for="bpMaxPace">Max Pace (min/km, slower) *</label>
+                        <input type="number" step="0.1" min="2" max="20" id="bpMaxPace" class="form-control" required value="6.3">
+                    </div>
+                    <div class="form-group">
+                        <label for="bpExperience">Experience Level *</label>
+                        <select id="bpExperience" class="form-control" required>
+                            <option value="BEGINNER">Beginner</option>
+                            <option value="INTERMEDIATE">Intermediate</option>
+                            <option value="ADVANCED">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bpPreferredTime">Preferred Running Time *</label>
+                        <select id="bpPreferredTime" class="form-control" required>
+                            <option value="MORNING">Morning</option>
+                            <option value="EVENING">Evening</option>
+                            <option value="FLEXIBLE">Flexible</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="bpPreferredDays">Preferred Days *</label>
+                        <input type="text" id="bpPreferredDays" class="form-control" required maxlength="100" value="Tue, Thu, Sat">
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label for="bpBio">Short Bio (Optional)</label>
+                        <textarea id="bpBio" class="form-control" rows="2" maxlength="500" placeholder="Training for weekend 10K community runs..."></textarea>
+                    </div>
+                </div>
+                <div class="action-group" style="justify-content:space-between; margin-top:0.85rem;">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="bpVisible">
+                        <span>Visible in Run With Me Buddy Discovery</span>
+                    </label>
+                    <button type="submit" class="btn btn-primary">Save Buddy Profile</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Report Safety Issue Modal -->
+    <div class="modal-backdrop hidden" id="reportUserModal" role="dialog" aria-modal="true" aria-labelledby="reportUserHeading">
+        <div class="modal-dialog" style="max-width:520px;">
+            <div class="modal-header">
+                <h3 id="reportUserHeading">Report Safety Concern</h3>
+                <button type="button" class="btn btn-sm btn-ghost" id="closeReportModalBtn">&times;</button>
+            </div>
+            <form id="reportUserForm" novalidate>
+                <input type="hidden" id="reportTargetUserId">
+                <p class="text-muted" style="font-size:0.85rem; margin-bottom:0.75rem;">
+                    Reporting <strong id="reportTargetName">Runner</strong> sends a confidential safety alert to StridePulse Administrators.
+                </p>
+                <div class="form-group">
+                    <label for="reportReasonSelect">Reason *</label>
+                    <select id="reportReasonSelect" class="form-control" required>
+                        <option value="UNSAFE_BEHAVIOR">Unsafe Behavior</option>
+                        <option value="HARASSMENT">Harassment</option>
+                        <option value="SPAM">Spam / Fake Profile</option>
+                        <option value="INAPPROPRIATE_PROFILE">Inappropriate Profile Info</option>
+                        <option value="OTHER">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reportDetailsInput">Details *</label>
+                    <textarea id="reportDetailsInput" class="form-control" rows="3" required maxlength="1000" placeholder="Describe what happened so moderators can review..."></textarea>
+                </div>
+                <div class="action-group" style="justify-content:flex-end; margin-top:0.85rem;">
+                    <button type="button" class="btn btn-ghost" id="cancelReportBtn">Cancel</button>
+                    <button type="submit" class="btn btn-danger">Submit Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 StridePulse RunSafe. Engineered for safe, social community running.</p>
+            <div class="footer-links">
+                <a href="events.html">Events</a>
+                <a href="run-tracker.html">Run Tracker</a>
+                <a href="run-with-me.html">Run With Me</a>
+                <a href="community.html">Community Impact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/pages/run-with-me.js"></script>
+</body>
+</html>

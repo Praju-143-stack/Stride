@@ -1,0 +1,192 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Impact — StridePulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=20261129">
+    <link rel="stylesheet" href="css/pages.css?v=20261129">
+    <style>html, body { background-color: #101114; color: #FFFFFF; }</style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand" aria-label="StridePulse Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 17L10 7L14 13L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="20" cy="5" r="2.2" fill="#22C55E"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>StridePulse</strong>
+                    <small>Virtual Run Platform</small>
+                </span>
+            </a>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="run-tracker.html">Run Tracker</a>
+                <a href="submit-run.html">Submit Run</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="community.html">Community Impact</a>
+                <a href="run-with-me.html">Run With Me</a>
+                <a href="certificate.html">Certificates</a>
+                <a href="admin.html">Admin</a>
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-sm btn-ghost">Log In</a>
+                    <a href="register.html" class="btn btn-sm btn-primary">Join Free</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <div class="container page-banner-inner">
+            <div>
+                <span class="page-kicker" style="color: #86EFAC;">RUNNING FOR A GREENER PLANET</span>
+                <h1>Community Impact &amp; Volunteering</h1>
+                <p>Join plantation drives, river &amp; lake cleanups, and community stewardship events alongside fellow runners.</p>
+            </div>
+            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                <button type="button" class="btn btn-outline" id="sortNearbyBtn">Find Nearby Activities</button>
+                <a href="dashboard.html" class="btn btn-ghost">My Volunteer Impact</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="section">
+        <div class="container">
+            <div id="communityAlert" class="alert hidden" role="status"></div>
+
+            <!-- Filter Bar -->
+            <section class="card" style="margin-bottom: 1.5rem;" aria-label="Filter community activities">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="commSearchInput">Search Activities</label>
+                        <input type="search" id="commSearchInput" class="form-control" placeholder="Plantation, riverfront, lake...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="commCategorySelect">Category</label>
+                        <select id="commCategorySelect" class="form-control">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="commLocationInput">Location</label>
+                        <input type="text" id="commLocationInput" class="form-control" placeholder="City or park...">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="commDateInput">From Date</label>
+                        <input type="date" id="commDateInput" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="commStatusSelect">Status</label>
+                        <select id="commStatusSelect" class="form-control">
+                            <option value="">All Statuses</option>
+                            <option value="OPEN">Open</option>
+                            <option value="UPCOMING">Upcoming</option>
+                            <option value="COMPLETED">Completed</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+                    <span class="section-sub" id="nearbyLocationNote" style="margin:0; font-size:0.84rem;">
+                        Categories &amp; volunteer slots load live from MySQL.
+                    </span>
+                    <button type="button" class="btn btn-sm btn-ghost" id="resetCommFiltersBtn">Reset Filters</button>
+                </div>
+            </section>
+
+            <!-- Featured Environmental Drives -->
+            <section id="featuredCommunitySection" style="margin-bottom: 1.75rem;">
+                <div class="card-header">
+                    <h2>Featured Environmental Drives</h2>
+                    <span class="badge badge-eco">VERIFIED IMPACT TRACKING</span>
+                </div>
+                <div class="card-grid card-grid-3" id="featuredCommunityGrid"></div>
+            </section>
+
+            <!-- All Community Activities -->
+            <section>
+                <div class="card-header">
+                    <h2>Upcoming &amp; Active Opportunities</h2>
+                    <span class="badge badge-info" id="communityCountBadge">Loading...</span>
+                </div>
+                <div class="card-grid card-grid-3" id="communityActivitiesGrid">
+                    <div class="card"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
+                    <div class="card"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
+                    <div class="card"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line"></div></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Activity Details & Registration Modal -->
+    <div id="communityDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="commModalTitle">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-header">
+                <h3 id="commModalTitle">Activity Details</h3>
+                <button type="button" class="modal-close" id="closeCommModalBtn" aria-label="Close modal">&times;</button>
+            </div>
+
+            <div id="commModalAlert" class="alert hidden" role="status"></div>
+
+            <img id="commModalImage" alt="Community activity cover" style="width:100%; height:190px; object-fit:cover; border-radius:10px; margin-bottom:1rem;">
+
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.8rem;">
+                <span class="badge badge-eco" id="commModalCategory">—</span>
+                <span class="badge badge-info" id="commModalStatus">—</span>
+                <span class="badge badge-info" id="commModalSlots">—</span>
+            </div>
+
+            <p id="commModalDesc" style="margin-bottom: 1rem;"></p>
+
+            <div class="event-meta" style="margin-bottom: 1rem;">
+                <div><strong>Date &amp; Time</strong><br><span id="commModalDateTime">—</span></div>
+                <div><strong>Location</strong><br><span id="commModalLocation">—</span></div>
+                <div id="commModalWaterBodyWrap"><strong>Water Body</strong><br><span id="commModalWaterBody">—</span></div>
+                <div><strong>Meeting Point</strong><br><span id="commModalMeetingPoint">—</span></div>
+                <div><strong>Organizer</strong><br><span id="commModalOrganizer">—</span></div>
+                <div><strong>Contact</strong><br><span id="commModalContact">—</span></div>
+            </div>
+
+            <div id="commModalSafetyBox" class="safety-callout hidden" style="margin-bottom: 1rem;">
+                <strong style="display:block; margin-bottom:0.35rem;">Safety Instructions</strong>
+                <div id="commModalSafetyText" style="white-space: pre-line;"></div>
+            </div>
+
+            <div id="commModalImpactBox" class="alert alert-success hidden" style="margin-bottom: 1rem;"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-ghost" id="closeCommFooterBtn">Close</button>
+                <button type="button" class="btn btn-danger hidden" id="commModalCancelBtn">Cancel Registration</button>
+                <button type="button" class="btn btn-primary" id="commModalJoinBtn">Join Activity</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <span>StridePulse · Virtual Run Management &amp; Participant Tracking System</span>
+            <div class="footer-links">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="community.html">Community Impact</a>
+                <a href="run-with-me.html">Run With Me</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/pages/community.js?v=20261129"></script>
+</body>
+</html>

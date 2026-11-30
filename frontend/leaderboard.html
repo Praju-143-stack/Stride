@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verified Leaderboard — StridePulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=20261129">
+    <link rel="stylesheet" href="css/pages.css?v=20261129">
+    <style>html, body { background-color: #101114; color: #FFFFFF; }</style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand" aria-label="StridePulse Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 17L10 7L14 13L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="20" cy="5" r="2.2" fill="#2F8CFF"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>StridePulse</strong>
+                    <small>Virtual Run Platform</small>
+                </span>
+            </a>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="run-tracker.html">Run Tracker</a>
+                <a href="submit-run.html">Submit Run</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="community.html">Community Impact</a>
+                <a href="run-with-me.html">Run With Me</a>
+                <a href="certificate.html">Certificates</a>
+                <a href="admin.html">Admin</a>
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-sm btn-ghost">Log In</a>
+                    <a href="register.html" class="btn btn-sm btn-primary">Join Free</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <div class="container page-banner-inner">
+            <div>
+                <span class="page-kicker">OFFICIAL STANDINGS</span>
+                <h1>Verified Participant Leaderboard</h1>
+                <p>Rankings update automatically from administrator-approved submissions only—duplicates excluded.</p>
+            </div>
+            <a href="submit-run.html" class="btn btn-primary">Submit Your Time</a>
+        </div>
+    </section>
+
+    <main class="section">
+        <div class="container">
+            <div id="leaderboardOfflineBanner" class="hidden"></div>
+            <div id="leaderboardAlert" class="alert hidden" role="status"></div>
+
+            <div class="filter-bar">
+                <select id="boardEventFilter" class="form-control search-input" aria-label="Filter leaderboard by event">
+                    <option value="">All Events</option>
+                </select>
+                <select id="boardCategoryFilter" class="form-control" style="width: auto; min-width: 175px;" aria-label="Filter leaderboard by distance">
+                    <option value="">All Categories</option>
+                    <option value="5K">5K</option>
+                    <option value="10K">10K</option>
+                    <option value="21.1K">21.1K (Half)</option>
+                    <option value="42.2K">42.2K (Full)</option>
+                </select>
+                <button type="button" class="btn btn-outline" id="resetBoardFiltersBtn">Reset</button>
+            </div>
+
+            <!-- Top 3 Podium -->
+            <section class="podium-grid" id="podiumGrid" aria-label="Top 3 Verified Finishers" data-reveal>
+                <div class="skeleton" style="height: 150px;"></div>
+                <div class="skeleton" style="height: 150px;"></div>
+                <div class="skeleton" style="height: 150px;"></div>
+            </section>
+
+            <!-- Full Leaderboard Table -->
+            <section class="card" data-reveal>
+                <div class="card-header">
+                    <h2>Verified Finishers</h2>
+                    <span class="badge badge-approved" id="leaderboardSourceBadge">Approved Runs Only</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Participant</th>
+                                <th>City</th>
+                                <th>Event</th>
+                                <th>Category</th>
+                                <th>Distance</th>
+                                <th>Official Time</th>
+                                <th>Avg Pace</th>
+                                <th>Verified On</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <span>StridePulse · Virtual Run Management &amp; Participant Tracking System</span>
+            <div class="footer-links">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="run-tracker.html">Run Tracker</a>
+                <a href="submit-run.html">Submit Run</a>
+                <a href="certificate.html">Certificates</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/pages/leaderboard.js?v=20261129"></script>
+</body>
+</html>

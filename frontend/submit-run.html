@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Run &amp; Live GPS Tracker — StridePulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=20261129">
+    <link rel="stylesheet" href="css/pages.css?v=20261129">
+    <style>html, body { background-color: #101114; color: #FFFFFF; }</style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand" aria-label="StridePulse Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 17L10 7L14 13L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="20" cy="5" r="2.2" fill="#2F8CFF"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>StridePulse</strong>
+                    <small>Virtual Run Platform</small>
+                </span>
+            </a>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="run-tracker.html">Run Tracker</a>
+                <a href="submit-run.html">Submit Run</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="community.html">Community Impact</a>
+                <a href="run-with-me.html">Run With Me</a>
+                <a href="certificate.html">Certificates</a>
+                <a href="admin.html">Admin</a>
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-sm btn-ghost">Log In</a>
+                    <a href="register.html" class="btn btn-sm btn-primary">Join Free</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-banner">
+        <div class="container page-banner-inner">
+            <div>
+                <span class="page-kicker">LIVE GPS TRACKING &amp; ACTIVITY SUBMISSION</span>
+                <h1>Track Your Run or Submit Proof</h1>
+                <p>Record real-time GPS distance, pace, calories, and motion steps—or upload a GPS watch screenshot directly.</p>
+            </div>
+            <a href="dashboard.html" class="btn btn-ghost">Back to Dashboard</a>
+        </div>
+    </section>
+
+    <main class="section">
+        <div class="container" id="submitRunContainer">
+            <div id="submitOfflineBanner" class="hidden"></div>
+
+            <!-- MODULE A: LIVE GPS TRACKER & STEP COUNTER -->
+            <section class="gps-tracker-card" id="gpsTrackerSection" aria-label="Live GPS Running Tracker">
+                <div class="card-header" style="margin-bottom: 0.75rem;">
+                    <div>
+                        <h2 style="margin: 0;">Live GPS Run Tracker &amp; Step Counter</h2>
+                        <span class="field-hint" style="margin-top: 0.15rem;">
+                            Uses browser Geolocation (requires <code>localhost</code> or <code>HTTPS</code>) and optional <code>DeviceMotion</code> sensors.
+                        </span>
+                    </div>
+                    <span class="badge badge-info" id="trackerSessionBadge">READY</span>
+                </div>
+
+                <div class="gps-status-strip">
+                    <span class="badge badge-info" id="gpsPermissionBadge">Location Permission: Unknown</span>
+                    <span class="badge badge-info" id="gpsSignalBadge">GPS Signal: Standby</span>
+                    <span class="badge badge-info" id="stepSensorBadge">Motion Sensor: Checking...</span>
+                </div>
+
+                <div id="gpsTrackerAlert" class="alert hidden" role="status"></div>
+
+                <div class="gps-metrics-grid">
+                    <div class="gps-metric-tile">
+                        <span>Live Distance</span>
+                        <strong id="gpsDistanceValue">0.00 km</strong>
+                    </div>
+                    <div class="gps-metric-tile">
+                        <span>Running Duration</span>
+                        <strong id="gpsDurationValue">00:00:00</strong>
+                    </div>
+                    <div class="gps-metric-tile">
+                        <span>Current Pace</span>
+                        <strong id="gpsCurrentPaceValue">— /km</strong>
+                    </div>
+                    <div class="gps-metric-tile">
+                        <span>Average Pace</span>
+                        <strong id="gpsAvgPaceValue">— /km</strong>
+                    </div>
+                    <div class="gps-metric-tile">
+                        <span>Estimated Calories</span>
+                        <strong id="gpsCaloriesValue">0 kcal</strong>
+                    </div>
+                    <div class="gps-metric-tile">
+                        <span>Estimated Steps</span>
+                        <strong id="gpsStepsValue">0</strong>
+                    </div>
+                </div>
+
+                <div class="gps-controls">
+                    <button type="button" class="btn btn-primary" id="startGpsRunBtn">Start Run</button>
+                    <button type="button" class="btn btn-outline hidden" id="pauseGpsRunBtn">Pause Run</button>
+                    <button type="button" class="btn btn-primary hidden" id="resumeGpsRunBtn">Resume Run</button>
+                    <button type="button" class="btn btn-success hidden" id="finishGpsRunBtn">Finish Run</button>
+                    <button type="button" class="btn btn-emergency btn-sm" id="submitPageEmergencyBtn">Emergency Assistance</button>
+                    <button type="button" class="btn btn-ghost btn-sm hidden" id="enableMotionBtn">Enable Motion Sensor (iOS)</button>
+                </div>
+
+                <div class="form-row" style="margin-bottom: 1rem;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" for="manualStepsInput">Manual Step Count Fallback (Estimated, non-medical)</label>
+                        <input type="number" id="manualStepsInput" class="form-control" min="0" max="300000" placeholder="Optional if step sensor unavailable">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <span class="form-label">GPS Transparency &amp; Accuracy</span>
+                        <p class="field-hint" style="margin-top: 0.4rem;">
+                            You can pause or finish tracking anytime. Coordinates stay private to your account and reviewing admins.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="route-canvas-wrap">
+                    <canvas id="gpsRouteCanvas" class="route-canvas" aria-label="Live GPS route map preview"></canvas>
+                </div>
+            </section>
+
+            <!-- POST-RUN COMMUNITY RECOMMENDATIONS -->
+            <section id="postRunCommunityPanel" class="eco-cta-panel hidden" aria-label="Post-Run Community Recommendations">
+                <div class="card-header" style="margin-bottom: 0.75rem;">
+                    <div>
+                        <span class="badge badge-eco" style="margin-bottom: 0.4rem;">OPTIONAL COMMUNITY ACTION</span>
+                        <h2 style="margin: 0;">Make Your Run Matter Beyond the Finish Line</h2>
+                        <p class="section-sub" style="margin: 0.25rem 0 0;">Turn today's momentum into real environmental impact with upcoming volunteer drives.</p>
+                    </div>
+                    <a href="community.html" class="btn btn-primary btn-sm">View All Activities</a>
+                </div>
+                <div class="card-grid card-grid-3" id="postRunCommunityCards"></div>
+            </section>
+
+            <div class="submit-grid" id="submitRunContent" style="margin-top: 1.5rem;">
+                <section class="card">
+                    <div class="card-header">
+                        <h2>Run Telemetry Form</h2>
+                        <span class="badge badge-info" id="submissionSourceBadge">SCREENSHOT_UPLOAD</span>
+                    </div>
+
+                    <div id="submitRunAlert" class="alert hidden" role="status"></div>
+
+                    <form id="submitRunForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="runEventSelect">Registered Virtual Event</label>
+                                <select id="runEventSelect" class="form-control" required></select>
+                                <span class="field-error" id="runEventSelectError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="runCategorySelect">Registered Distance Tier</label>
+                                <select id="runCategorySelect" class="form-control" required>
+                                    <option value="">-- Select category --</option>
+                                    <option value="5K">5K</option>
+                                    <option value="10K">10K</option>
+                                    <option value="21.1K">21.1K (Half Marathon)</option>
+                                    <option value="42.2K">42.2K (Full Marathon)</option>
+                                </select>
+                                <span class="field-error" id="runCategorySelectError"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="runDistanceKm">Actual Distance (km)</label>
+                                <input type="number" id="runDistanceKm" class="form-control" step="0.01" min="0.5" max="250" placeholder="10.05" required>
+                                <span class="field-error" id="runDistanceKmError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="runDuration">Duration (HH:MM:SS)</label>
+                                <input type="text" id="runDuration" class="form-control mono" placeholder="00:48:30" pattern="\d{2}:[0-5]\d:[0-5]\d" required>
+                                <span class="field-error" id="runDurationError"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="runDate">Run Date</label>
+                                <input type="date" id="runDate" class="form-control" required>
+                                <span class="field-error" id="runDateError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="runNotes">Activity Notes (optional)</label>
+                                <input type="text" id="runNotes" class="form-control" maxlength="200" placeholder="Morning loop, Garmin watch or live GPS">
+                                <span class="field-error" id="runNotesError"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="proofFileInput">
+                                Activity Proof Screenshot (PNG, JPG, WEBP · Max 5 MB)
+                                <span id="proofOptionalHint" class="badge badge-approved hidden" style="margin-left:0.4rem;">Optional for GPS Run</span>
+                            </label>
+                            <div class="upload-dropzone" id="uploadDropzone" tabindex="0" role="button" aria-label="Select or drop proof screenshot">
+                                <input type="file" id="proofFileInput" accept="image/png,image/jpeg,image/webp" class="hidden">
+                                <p style="margin: 0; font-weight: 600;">
+                                    Click to choose a screenshot or drag &amp; drop here
+                                </p>
+                                <span id="selectedFileName" class="field-hint">No file selected</span>
+                                <img id="proofPreviewImg" class="proof-preview hidden" alt="Selected proof screenshot preview">
+                            </div>
+                            <span class="field-error" id="proofFileInputError"></span>
+                        </div>
+
+                        <div id="uploadProgressWrap" class="hidden" style="margin-bottom: 1rem;">
+                            <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:0.35rem;">
+                                <span id="uploadProgressLabel">Uploading submission...</span>
+                                <span class="mono" id="uploadProgressPct">0%</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill" id="uploadProgressBar"></div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block" id="submitRunBtn">
+                            Submit Run for Verification
+                        </button>
+                    </form>
+                </section>
+
+                <aside>
+                    <div class="pace-box">
+                        <span style="font-size: 0.76rem; color: var(--text-secondary); letter-spacing: 0.06em; text-transform: uppercase;">
+                            Live Pace Telemetry
+                        </span>
+                        <strong id="calculatedPace">— /km</strong>
+                        <span class="field-hint">Updates automatically from GPS or entered distance and duration.</span>
+                    </div>
+
+                    <div class="card">
+                        <h3>Verification Rules</h3>
+                        <ul style="padding-left: 1.1rem; margin: 0.75rem 0 0; color: var(--text-secondary); font-size: 0.88rem; display: grid; gap: 0.55rem;">
+                            <li>Use either the live GPS tracker above or upload a watch screenshot.</li>
+                            <li>Logged distance must meet your registered category minimum.</li>
+                            <li>Run date must fall inside the event window.</li>
+                            <li>Only <strong>APPROVED</strong> runs enter the leaderboard and earn PDF certificates.</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <span>StridePulse · Virtual Run Management &amp; Participant Tracking System</span>
+            <div class="footer-links">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="community.html">Community Impact</a>
+                <a href="run-with-me.html">Run With Me</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/pages/submit-run.js?v=20261129"></script>
+</body>
+</html>

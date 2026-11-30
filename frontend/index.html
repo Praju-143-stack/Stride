@@ -1,0 +1,277 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StridePulse — Your Run. Your Rules. Your Victory.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=20261129">
+    <link rel="stylesheet" href="css/pages.css?v=20261129">
+    <style>html, body { background-color: #101114; color: #FFFFFF; }</style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand" aria-label="StridePulse Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 17L10 7L14 13L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="20" cy="5" r="2.2" fill="#2F8CFF"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>StridePulse</strong>
+                    <small>Virtual Run Platform</small>
+                </span>
+            </a>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="run-tracker.html">Run Tracker</a>
+                <a href="submit-run.html">Submit Run</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="community.html">Community Impact</a>
+                <a href="run-with-me.html">Run With Me</a>
+                <a href="certificate.html">Certificates</a>
+                <a href="admin.html">Admin</a>
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-sm btn-ghost">Log In</a>
+                    <a href="register.html" class="btn btn-sm btn-primary">Join Free</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Cinematic Hero Section -->
+        <section class="hero-cinematic">
+            <div class="hero-bg-media" id="heroBgMedia" aria-hidden="true"></div>
+            <div class="hero-bg-overlay" aria-hidden="true"></div>
+
+            <div class="container hero-inner">
+                <div>
+                    <div class="hero-eyebrow">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        Global Virtual Racing · Verified Telemetry
+                    </div>
+                    <h1>Your Run.<br>Your Rules.<br><span>Your Victory.</span></h1>
+                    <p class="hero-lead">
+                        Race anywhere in the world on your own schedule. Join virtual 5K to Full Marathon events,
+                        upload verified GPS proof, compete on official leaderboards, and earn downloadable PDF
+                        finisher certificates.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="events.html" class="btn btn-primary btn-lg">Explore Events</a>
+                        <a href="register.html" class="btn btn-secondary btn-lg">Start Running</a>
+                        <a href="leaderboard.html" class="btn btn-ghost btn-lg">View Leaderboard</a>
+                    </div>
+                </div>
+
+                <!-- Floating Statistics Cards -->
+                <aside class="hero-floating-stack" aria-label="Platform Statistics">
+                    <div class="floating-stat-card">
+                        <div>
+                            <span>Registered Runners</span>
+                            <strong id="heroRunnersCount">0</strong>
+                        </div>
+                        <span class="floating-pill orange" id="heroStatsBadge">Live</span>
+                    </div>
+
+                    <div class="floating-stat-card">
+                        <div>
+                            <span>Total Distance Covered</span>
+                            <strong id="heroTotalDistance">0 km</strong>
+                        </div>
+                        <span class="floating-pill blue">Verified Telemetry</span>
+                    </div>
+
+                    <div class="floating-stat-card">
+                        <div>
+                            <span>Active Events</span>
+                            <strong id="heroActiveEvents">0</strong>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-ghost" id="checkBackendBtn">Check API</button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Upcoming & Active Running Events -->
+        <section class="section">
+            <div class="container">
+                <div id="landingOfflineBanner" class="hidden"></div>
+
+                <div class="section-head" data-reveal>
+                    <div>
+                        <span class="page-kicker">RACE CALENDAR</span>
+                        <h2>Upcoming Running Events</h2>
+                        <p class="section-sub">Pick your distance tier, run anywhere, and earn official rankings.</p>
+                    </div>
+                    <a href="events.html" class="btn btn-outline">Browse All Events</a>
+                </div>
+
+                <div class="card-grid-3" id="featuredEventsGrid">
+                    <div class="skeleton skeleton-card"></div>
+                    <div class="skeleton skeleton-card"></div>
+                    <div class="skeleton skeleton-card"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Challenges -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <span class="page-kicker">DISTANCE TIERS</span>
+                        <h2>Featured Challenges</h2>
+                        <p class="section-sub">Structured categories built for first-time 5K runners and marathoners alike.</p>
+                    </div>
+                </div>
+
+                <div class="card-grid-4" data-reveal>
+                    <article class="card card-interactive">
+                        <span class="badge badge-info">5K Sprint</span>
+                        <h3>Fast Tempo 5K</h3>
+                        <p class="section-sub">Sharpen speed and cadence on flat city loops or track sessions.</p>
+                        <div class="progress-track" style="margin-top: 1rem;"><div class="progress-fill" data-progress="78"></div></div>
+                    </article>
+
+                    <article class="card card-interactive">
+                        <span class="badge badge-open">10K Classic</span>
+                        <h3>Urban 10K Pursuit</h3>
+                        <p class="section-sub">Our most popular verified distance with competitive pace leaderboards.</p>
+                        <div class="progress-track" style="margin-top: 1rem;"><div class="progress-fill" data-progress="92"></div></div>
+                    </article>
+
+                    <article class="card card-interactive">
+                        <span class="badge badge-pending">21.1K Half</span>
+                        <h3>Half Marathon Endurance</h3>
+                        <p class="section-sub">Long-form aerobic challenge with verified milestone recognition.</p>
+                        <div class="progress-track" style="margin-top: 1rem;"><div class="progress-fill" data-progress="64"></div></div>
+                    </article>
+
+                    <article class="card card-interactive">
+                        <span class="badge badge-demo">42.2K Full</span>
+                        <h3>Full Marathon Summit</h3>
+                        <p class="section-sub">Ultimate 42.2 km distance verified by official race administrators.</p>
+                        <div class="progress-track" style="margin-top: 1rem;"><div class="progress-fill" data-progress="48"></div></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- How StridePulse Works -->
+        <section class="section">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <span class="page-kicker">VERIFIED WORKFLOW</span>
+                        <h2>How StridePulse Works</h2>
+                        <p class="section-sub">Every finish goes through real verification before entering standings.</p>
+                    </div>
+                </div>
+
+                <div class="card-grid-4" data-reveal>
+                    <article class="card">
+                        <span class="badge badge-demo">01 · Register</span>
+                        <h3>Join an Event</h3>
+                        <p class="section-sub">Create your runner account and pick your target distance category.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge badge-info">02 · Run &amp; Log</span>
+                        <h3>Upload GPS Proof</h3>
+                        <p class="section-sub">Record distance, duration, and date with a watch or app screenshot.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge badge-pending">03 · Verify</span>
+                        <h3>Admin Review</h3>
+                        <p class="section-sub">Administrators inspect submitted proof and approve genuine runs.</p>
+                    </article>
+                    <article class="card">
+                        <span class="badge badge-approved">04 · Victory</span>
+                        <h3>Rank &amp; Certify</h3>
+                        <p class="section-sub">Climb the verified leaderboard and download your official PDF certificate.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Achievements -->
+        <section class="section section-alt">
+            <div class="container">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <span class="page-kicker">COMMUNITY MILESTONES</span>
+                        <h2>Community Achievements</h2>
+                        <p class="section-sub" id="communitySubtitle">Global virtual running momentum across verified participants.</p>
+                    </div>
+                </div>
+
+                <div class="card-grid-3" data-reveal>
+                    <article class="stat-card">
+                        <span class="stat-label">Verified Finishes</span>
+                        <strong class="stat-value" id="achieveFinishes">0</strong>
+                        <span class="stat-meta">Approved submissions eligible for rankings</span>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Distance Categories</span>
+                        <strong class="stat-value">4 Tiers</strong>
+                        <span class="stat-meta">5K, 10K, 21.1K Half &amp; 42.2K Full</span>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-label">Backend Health</span>
+                        <strong class="stat-value" id="landingHealthText" style="font-size: 1.15rem;">Checking...</strong>
+                        <span class="stat-meta">Spring Boot + MySQL status</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="section">
+            <div class="container" data-reveal>
+                <div class="cta-band">
+                    <div>
+                        <span class="page-kicker">READY FOR THE START LINE?</span>
+                        <h2 style="margin: 0.25rem 0 0.45rem; font-size: clamp(1.5rem, 2.6vw, 2.1rem);">
+                            Turn Every Solo Mile Into a Verified Finish.
+                        </h2>
+                        <p class="section-sub">Sign up free, pick your next distance challenge, and track your progress.</p>
+                    </div>
+                    <div style="display: flex; gap: 0.85rem; flex-wrap: wrap;">
+                        <a href="register.html" class="btn btn-primary btn-lg">Start Running Free</a>
+                        <a href="events.html" class="btn btn-outline btn-lg">Explore Events</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <span>StridePulse · Virtual Run Management &amp; Participant Tracking System</span>
+            <div class="footer-links">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="run-tracker.html">Run Tracker</a>
+                <a href="submit-run.html">Submit Run</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="community.html">Community Impact</a>
+                <a href="run-with-me.html">Run With Me</a>
+                <a href="certificate.html">Certificates</a>
+                <a href="admin.html">Admin</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/pages/index.js?v=20261129"></script>
+</body>
+</html>

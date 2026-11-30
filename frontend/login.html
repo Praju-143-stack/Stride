@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In — StridePulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=20261129">
+    <link rel="stylesheet" href="css/pages.css?v=20261129">
+    <style>html, body { background-color: #101114; color: #FFFFFF; }</style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand" aria-label="StridePulse Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 17L10 7L14 13L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="20" cy="5" r="2.2" fill="#00A3FF"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>StridePulse</strong>
+                    <small>Virtual Run Platform</small>
+                </span>
+            </a>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="run-tracker.html">Run Tracker</a>
+                <a href="submit-run.html">Submit Run</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="community.html">Community Impact</a>
+                <a href="run-with-me.html">Run With Me</a>
+                <a href="certificate.html">Certificates</a>
+                <a href="admin.html">Admin</a>
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-sm btn-ghost">Log In</a>
+                    <a href="register.html" class="btn btn-sm btn-primary">Join Free</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-section">
+        <div class="container">
+            <div class="auth-grid" style="margin: 0 auto;">
+                <aside class="auth-aside">
+                    <div>
+                        <span class="page-kicker">SECURE ACCESS</span>
+                        <h1>Welcome Back, Runner.</h1>
+                        <p>
+                            Sign in to track your enrolled virtual events, upload GPS proof screenshots,
+                            and download verified completion certificates.
+                        </p>
+                        <ul class="auth-checklist">
+                            <li>✓ Role-based sessions for PARTICIPANT and ADMIN</li>
+                            <li>✓ Real-time verification status notifications</li>
+                            <li>✓ Complete mileage &amp; pace history</li>
+                        </ul>
+                    </div>
+                    <p class="mono" style="font-size: 0.78rem; color: #94a3b8;">
+                        API Target: POST /api/auth/login
+                    </p>
+                </aside>
+
+                <div class="auth-form-wrap">
+                    <h2>Sign In to StridePulse</h2>
+                    <p class="auth-sub">Enter your registered email and password.</p>
+
+                    <div id="loginAlert" class="alert hidden" role="status"></div>
+
+                    <form id="loginForm" novalidate>
+                        <div class="form-group">
+                            <label class="form-label" for="loginEmail">Email Address</label>
+                            <input type="email" id="loginEmail" name="email" class="form-control" placeholder="runner@example.com" autocomplete="email" required>
+                            <span class="field-error" id="loginEmailError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" name="password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+                            <span class="field-error" id="loginPasswordError"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">
+                            Sign In
+                        </button>
+                    </form>
+
+                    <p class="section-sub" style="margin-top: 1.25rem; text-align: center;">
+                        New to StridePulse? <a href="register.html" style="color: var(--electric-600); font-weight: 600;">Create a participant account</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <span>StridePulse · Virtual Run Management &amp; Participant Tracking System</span>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="events.html">Events</a>
+                <a href="register.html">Register</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/pages/login.js?v=20261129"></script>
+</body>
+</html>

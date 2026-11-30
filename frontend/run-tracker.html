@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Run Tracker — StridePulse RunSafe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css?v=20261130">
+    <link rel="stylesheet" href="css/pages.css?v=20261130">
+    <style>html, body { background-color: #101114; color: #FFFFFF; }</style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="brand" aria-label="StridePulse Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 17L10 7L14 13L20 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="20" cy="5" r="2.2" fill="#2F8CFF"/>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>StridePulse</strong>
+                    <small>Virtual Run Platform</small>
+                </span>
+            </a>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="run-tracker.html">Run Tracker</a>
+                <a href="submit-run.html">Submit Run</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="community.html">Community Impact</a>
+                <a href="run-with-me.html">Run With Me</a>
+                <a href="certificate.html">Certificates</a>
+                <a href="admin.html">Admin</a>
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-sm btn-ghost">Log In</a>
+                    <a href="register.html" class="btn btn-sm btn-primary">Join Free</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 2rem 0 3.5rem;">
+        <div id="trackerOfflineBanner" class="hidden"></div>
+
+        <section class="page-head" style="display:flex; justify-content:space-between; align-items:flex-end; gap:1rem; flex-wrap:wrap;">
+            <div>
+                <span class="kicker">STRIDEPULSE RUNSAFE</span>
+                <h1>Advanced GPS Run Tracker</h1>
+                <p>Live distance, current &amp; average pace, step sensor tracking, route map canvas, and built-in emergency medical assistance.</p>
+            </div>
+            <div class="action-group">
+                <button type="button" class="btn btn-emergency" id="trackerHeaderEmergencyBtn">Emergency Assistance</button>
+                <a href="submit-run.html" class="btn btn-outline">Screenshot Submission</a>
+            </div>
+        </section>
+
+        <section class="emergency-banner">
+            <div>
+                <strong>Safety &amp; Emergency Medical Support Ready</strong>
+                <div class="text-muted" style="font-size:0.86rem;">
+                    Run Emergency Status: <span class="badge badge-info" id="trackerEmergencyStatusBadge">NORMAL</span>
+                    · Quick-dial emergency services, contact your ICE contact, view first-aid guidance, or share explicit-consent live GPS coordinates anytime.
+                </div>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" id="trackerBannerEmergencyBtn">Open Emergency Panel</button>
+        </section>
+
+        <div id="trackerStatusBox" class="status-box hidden" aria-live="polite"></div>
+
+        <section class="gps-tracker-card">
+            <div class="gps-status-strip">
+                <span class="badge badge-info" id="rtSessionBadge">IDLE</span>
+                <span class="badge badge-warning" id="rtGpsStatusBadge">GPS: Waiting to start</span>
+                <span class="badge badge-info" id="rtAccuracyBadge">Accuracy: --</span>
+                <span class="badge badge-eco" id="rtStepSourceBadge">Steps: Waiting</span>
+            </div>
+
+            <div class="form-grid-2" style="margin-bottom: 1rem;">
+                <div class="form-group">
+                    <label for="rtEventSelect">Optional Virtual Event Link</label>
+                    <select id="rtEventSelect" class="form-control">
+                        <option value="">Free Run (Save to GPS History only)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="rtCategorySelect">Target Distance Category</label>
+                    <select id="rtCategorySelect" class="form-control">
+                        <option value="5K">5K</option>
+                        <option value="10K">10K</option>
+                        <option value="Half Marathon">Half Marathon (21.1K)</option>
+                        <option value="Custom">Custom / Training Run</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="gps-metrics-grid">
+                <div class="gps-metric-tile">
+                    <span>Live Distance</span>
+                    <strong id="rtDistanceVal">0.00 km</strong>
+                </div>
+                <div class="gps-metric-tile">
+                    <span>Run Duration</span>
+                    <strong id="rtDurationVal">00:00:00</strong>
+                </div>
+                <div class="gps-metric-tile">
+                    <span>Current Pace</span>
+                    <strong id="rtCurrentPaceVal">--:-- /km</strong>
+                </div>
+                <div class="gps-metric-tile">
+                    <span>Average Pace</span>
+                    <strong id="rtAvgPaceVal">--:-- /km</strong>
+                </div>
+                <div class="gps-metric-tile">
+                    <span>Live Steps</span>
+                    <strong id="rtStepsVal">0</strong>
+                </div>
+                <div class="gps-metric-tile">
+                    <span>Est. Calories</span>
+                    <strong id="rtCaloriesVal">0 kcal</strong>
+                </div>
+            </div>
+
+            <div class="gps-controls">
+                <button type="button" class="btn btn-primary" id="rtStartBtn">Start Run</button>
+                <button type="button" class="btn btn-outline hidden" id="rtPauseBtn">Pause Run</button>
+                <button type="button" class="btn btn-primary hidden" id="rtResumeBtn">Resume Run</button>
+                <button type="button" class="btn btn-success hidden" id="rtFinishBtn">Finish Run</button>
+                <button type="button" class="btn btn-danger hidden" id="rtDiscardBtn">Discard Run</button>
+                <button type="button" class="btn btn-emergency" id="rtActiveEmergencyBtn">Emergency Assistance</button>
+            </div>
+
+            <div id="rtManualStepRow" class="panel hidden" style="padding:0.85rem; margin-bottom:1rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+                    <span class="text-muted" style="font-size:0.84rem;" id="rtStepFallbackNote">
+                        Motion sensor unavailable or desktop browser detected — optional manual step override:
+                    </span>
+                    <div class="action-group">
+                        <input type="number" id="rtManualStepsInput" class="form-control" min="0" max="200000" style="width:150px;" placeholder="Step count">
+                        <button type="button" class="btn btn-sm btn-outline" id="rtApplyManualStepsBtn">Apply Manual Steps</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="route-canvas-wrap">
+                <canvas id="rtRouteCanvas" class="route-canvas" aria-label="Live GPS route trace"></canvas>
+            </div>
+
+            <div id="rtFinishChoicePanel" class="panel hidden" style="margin-top:1rem; padding:1rem; border-color: rgba(34,197,94,0.4);">
+                <h4>Run Completed — Save &amp; Submit Options</h4>
+                <p class="text-muted" id="rtFinishSummaryText" style="font-size:0.88rem; margin:0.35rem 0 0.75rem;"></p>
+                <div class="action-group">
+                    <button type="button" class="btn btn-primary btn-sm hidden" id="rtSubmitEventNowBtn">Save &amp; Submit To Selected Event</button>
+                    <a href="dashboard.html" class="btn btn-outline btn-sm">Go to Dashboard</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel" style="padding:1.4rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem; flex-wrap:wrap;">
+                <div>
+                    <h2>GPS Run History &amp; Route Replay</h2>
+                    <p class="text-muted" style="font-size:0.88rem;">Your saved live-tracked runs, pace telemetry, step source, and emergency status history.</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-ghost" id="rtRefreshHistoryBtn">Refresh History</button>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Event / Mode</th>
+                            <th>Distance</th>
+                            <th>Duration</th>
+                            <th>Avg Pace</th>
+                            <th>Steps</th>
+                            <th>Status</th>
+                            <th>Emergency</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rtHistoryTbody">
+                        <tr><td colspan="9" class="empty-state">Loading GPS run history...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Discard Run Confirmation Modal -->
+    <div class="modal-backdrop hidden" id="discardRunModal" role="dialog" aria-modal="true" aria-labelledby="discardRunHeading">
+        <div class="modal-dialog" style="max-width:460px;">
+            <div class="modal-header">
+                <h3 id="discardRunHeading">Discard active GPS run?</h3>
+                <button type="button" class="btn btn-sm btn-ghost" id="closeDiscardModalBtn">&times;</button>
+            </div>
+            <p class="text-muted" style="margin-bottom:1rem;">
+                This will stop tracking and mark the current session as discarded. Unsubmitted live metrics will not count toward events or leaderboards.
+            </p>
+            <div class="action-group" style="justify-content:flex-end;">
+                <button type="button" class="btn btn-ghost" id="cancelDiscardBtn">Keep Running</button>
+                <button type="button" class="btn btn-danger" id="confirmDiscardBtn">Confirm Discard</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Run Telemetry Details Modal -->
+    <div class="modal-backdrop hidden" id="rtDetailModal" role="dialog" aria-modal="true" aria-labelledby="rtDetailHeading">
+        <div class="modal-dialog modal-dialog-wide">
+            <div class="modal-header">
+                <h3 id="rtDetailHeading">GPS Run Telemetry Details</h3>
+                <button type="button" class="btn btn-sm btn-ghost" id="closeRtDetailBtn">&times;</button>
+            </div>
+            <div id="rtDetailBody"></div>
+            <div class="route-canvas-wrap" style="margin-top:0.85rem;">
+                <canvas id="rtDetailCanvas" class="route-canvas"></canvas>
+            </div>
+            <div class="action-group" style="justify-content:space-between; margin-top:1rem;">
+                <button type="button" class="btn btn-emergency btn-sm" id="rtDetailEmergencyBtn">Emergency Assistance for This Run</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="rtDetailCloseFooterBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 StridePulse RunSafe. Engineered for virtual racing, runner safety, and community running.</p>
+            <div class="footer-links">
+                <a href="events.html">Events</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="run-tracker.html">Run Tracker</a>
+                <a href="run-with-me.html">Run With Me</a>
+                <a href="community.html">Community Impact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/pages/run-tracker.js"></script>
+</body>
+</html>
