@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: stridepulse-mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: stridepulse
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema:/docker-entrypoint-initdb.d:ro
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: stridepulse-backend
+    restart: always
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: stridepulse
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      JWT_SECRET: your_production_jwt_secret_must_be_at_least_256_bits_long
+      ADMIN_EMAIL: admin@stridepulse.local
+      ADMIN_PASSWORD: AdminPassword123!
+      ADMIN_FULL_NAME: Race Administrator
+      APP_CORS_ALLOWED_ORIGINS: "http://localhost:8080,https://your-frontend.vercel.app"
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql_data:

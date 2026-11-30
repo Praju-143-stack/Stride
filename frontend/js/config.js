@@ -6,8 +6,14 @@ const USER_STORAGE_KEY = "stridepulse_current_user";
  * Resolves the Spring Boot backend base URL.
  */
 export function getDefaultApiBaseUrl() {
+    // If window.STRIDEPULSE_BACKEND_URL is configured (e.g., in production), use it
+    if (window.STRIDEPULSE_BACKEND_URL && window.STRIDEPULSE_BACKEND_URL.trim()) {
+        return window.STRIDEPULSE_BACKEND_URL.trim().replace(/\/+$/, "");
+    }
+
     const { protocol, hostname, port, origin } = window.location;
-    if (protocol.startsWith("http") && (port === "8080" || port === "")) {
+    // When running hosted on Vercel with rewrites or on the same domain/port
+    if (protocol.startsWith("http") && (port === "8080" || port === "" || hostname.endsWith(".vercel.app"))) {
         return origin;
     }
     if (protocol.startsWith("http") && hostname) {
